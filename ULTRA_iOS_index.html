@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#100b1d">
+  <meta name="description" content="ULTRA iOS application portal">
+  <title>ULTRA iOS — App Portal</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #090711;
+      --panel: #151020;
+      --panel-2: #1b1429;
+      --border: rgba(190, 153, 255, .16);
+      --purple: #a879ff;
+      --purple-2: #7c4de0;
+      --text: #f5f0ff;
+      --muted: #a79bb9;
+      --soft: #d3c5e8;
+      --glow: rgba(155, 105, 255, .22);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse at 50% -15%, rgba(129, 76, 220, .25), transparent 48%),
+        radial-gradient(ellipse at 100% 55%, rgba(88, 50, 145, .10), transparent 42%),
+        var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { width: min(100% - 34px, 900px); margin: 0 auto; padding: 48px 0 34px; }
+    header { text-align: center; margin-bottom: 42px; }
+    .brand-mark {
+      width: 54px; height: 54px; margin: 0 auto 15px; border-radius: 17px;
+      display: grid; place-items: center; overflow: hidden;
+      background: linear-gradient(145deg, #2a1b43, #120d1d);
+      border: 1px solid rgba(190,153,255,.3);
+      box-shadow: 0 0 35px var(--glow);
+    }
+    .brand-mark img { width: 100%; height: 100%; object-fit: cover; }
+    .brand-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: #bb91ff; margin: 0 11px 2px 0; box-shadow: 0 0 13px #ad7aff; }
+    h1 { margin: 0; font-size: clamp(22px, 4vw, 30px); letter-spacing: .17em; font-weight: 800; }
+    .subtitle { color: var(--muted); margin: 10px 0 0; font-size: 14px; }
+    .eyebrow { color: #b9a5d5; font-size: 12px; font-weight: 750; letter-spacing: .18em; margin: 0 0 15px 2px; }
+    .app-list { display: grid; gap: 14px; }
+    .app-card {
+      display: grid; grid-template-columns: minmax(0, 1fr) 210px; gap: 20px;
+      align-items: center; padding: 20px; border-radius: 21px;
+      background: linear-gradient(135deg, rgba(29,22,43,.97), rgba(17,14,27,.98));
+      border: 1px solid var(--border);
+      box-shadow: 0 12px 32px rgba(0,0,0,.18), inset 0 1px 0 rgba(255,255,255,.025);
+      transition: border-color .2s ease, transform .2s ease;
+    }
+    .app-card:hover { border-color: rgba(184,143,255,.42); transform: translateY(-2px); }
+    .app-info { display: flex; align-items: center; gap: 16px; min-width: 0; }
+    .app-icon {
+      flex: 0 0 64px; width: 64px; height: 64px; border-radius: 17px;
+      display: grid; place-items: center; overflow: hidden;
+      background: linear-gradient(145deg, #3a2856, #171020);
+      border: 1px solid rgba(199,166,255,.2);
+      color: #e8d9ff; font-size: 22px; font-weight: 800;
+    }
+    .app-icon img { width: 100%; height: 100%; object-fit: cover; }
+    .app-copy { min-width: 0; }
+    .app-copy h2 { margin: 0 0 5px; font-size: 17px; font-weight: 750; }
+    .meta { color: #b7a8ca; font: 12px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; overflow-wrap: anywhere; }
+    .description { color: #9488a5; font-size: 13px; line-height: 1.5; margin: 7px 0 0; }
+    .actions { display: grid; gap: 8px; }
+    .btn {
+      min-height: 42px; border-radius: 13px; display: flex; align-items: center; justify-content: center;
+      text-decoration: none; text-align: center; padding: 10px 12px;
+      font-size: 11px; letter-spacing: .09em; font-weight: 800;
+      color: #f7f1ff; border: 1px solid rgba(193,161,255,.22);
+      background: rgba(255,255,255,.025); transition: .2s ease;
+    }
+    .btn:hover { border-color: rgba(198,165,255,.6); background: rgba(166,119,255,.10); }
+    .btn-primary {
+      color: #160d25; border: 0;
+      background: linear-gradient(105deg, #c49aff, #9c6af0 60%, #8652df);
+      box-shadow: 0 7px 22px rgba(141,87,230,.22);
+      font-size: 12px; min-height: 46px;
+    }
+    .btn-primary:hover { filter: brightness(1.08); background: linear-gradient(105deg, #d0b0ff, #a779f5); }
+    .notice {
+      margin-top: 28px; padding: 16px 18px; border-radius: 15px;
+      border: 1px solid rgba(192,151,255,.18);
+      background: rgba(100,67,145,.09); color: #c5b6d8;
+      font-size: 12px; line-height: 1.65;
+    }
+    .notice strong { color: #e5d7f8; }
+    footer { text-align: center; color: #71677f; font-size: 11px; margin-top: 30px; letter-spacing: .04em; }
+    footer a { color: #b99aff; text-decoration: none; }
+    @media (max-width: 650px) {
+      .wrap { width: min(100% - 24px, 560px); padding-top: 35px; }
+      header { margin-bottom: 34px; }
+      .app-card { grid-template-columns: 1fr; gap: 16px; padding: 16px; border-radius: 18px; }
+      .app-info { gap: 13px; }
+      .app-icon { width: 58px; height: 58px; flex-basis: 58px; border-radius: 15px; }
+      .actions { grid-template-columns: 1fr 1fr; }
+      .btn-primary { grid-column: 1 / -1; }
+      .btn { min-height: 40px; font-size: 10px; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div class="brand-mark">
+        <!-- Replace ultra-logo.png with the path to your ULTRA iOS logo if needed. -->
+        <img src="ultra-logo.png" alt="ULTRA iOS logo" onerror="this.style.display='none'; this.parentElement.textContent='U';">
+      </div>
+      <h1><span class="brand-dot"></span>ULTRA iOS</h1>
+      <p class="subtitle">Official application portal</p>
+    </header>
+
+    <section aria-labelledby="apps-heading">
+      <p class="eyebrow" id="apps-heading">APPLICATIONS</p>
+      <div class="app-list">
+
+        <!-- Update each href="#" with your real, authorized installation/download URL. -->
+        <article class="app-card">
+          <div class="app-info">
+            <div class="app-icon">B</div>
+            <div class="app-copy">
+              <h2>BGMI</h2>
+              <div class="meta">v4.7&nbsp; · &nbsp;com.pubg.imobile</div>
+              <p class="description">ULTRA iOS application listing. Check the release details before installing.</p>
+            </div>
+          </div>
+          <div class="actions">
+            <a class="btn btn-primary" href="#" aria-label="Install BGMI">INSTALL</a>
+            <a class="btn" href="#" aria-label="Certificate information for BGMI">CERTIFICATE INFO</a>
+            <a class="btn" href="#" aria-label="Download BGMI IPA">DOWNLOAD IPA</a>
+          </div>
+        </article>
+
+        <article class="app-card">
+          <div class="app-info">
+            <div class="app-icon">A</div>
+            <div class="app-copy">
+              <h2>BGMI Air</h2>
+              <div class="meta">v4.7&nbsp; · &nbsp;com.krafton.bgmilite</div>
+              <p class="description">Lightweight application listing with version and package information.</p>
+            </div>
+          </div>
+          <div class="actions">
+            <a class="btn btn-primary" href="#" aria-label="Install BGMI Air">INSTALL</a>
+            <a class="btn" href="#" aria-label="Certificate information for BGMI Air">CERTIFICATE INFO</a>
+            <a class="btn" href="#" aria-label="Download BGMI Air IPA">DOWNLOAD IPA</a>
+          </div>
+        </article>
+
+        <article class="app-card">
+          <div class="app-info">
+            <div class="app-icon">P</div>
+            <div class="app-copy">
+              <h2>PUBG GLOBAL</h2>
+              <div class="meta">v4.7&nbsp; · &nbsp;com.tencent.ig</div>
+              <p class="description">Application listing for the global release. Review compatibility and release notes.</p>
+            </div>
+          </div>
+          <div class="actions">
+            <a class="btn btn-primary" href="#" aria-label="Install PUBG Global">INSTALL</a>
+            <a class="btn" href="#" aria-label="Certificate information for PUBG Global">CERTIFICATE INFO</a>
+            <a class="btn" href="#" aria-label="Download PUBG Global IPA">DOWNLOAD IPA</a>
+          </div>
+        </article>
+
+        <article class="app-card">
+          <div class="app-info">
+            <div class="app-icon">F</div>
+            <div class="app-copy">
+              <h2>PUBG MOBILE FLASH</h2>
+              <div class="meta">v4.7&nbsp; · &nbsp;com.tencent.igfit</div>
+              <p class="description">Application listing with version information and download options.</p>
+            </div>
+          </div>
+          <div class="actions">
+            <a class="btn btn-primary" href="#" aria-label="Install PUBG Mobile Flash">INSTALL</a>
+            <a class="btn" href="#" aria-label="Certificate information for PUBG Mobile Flash">CERTIFICATE INFO</a>
+            <a class="btn" href="#" aria-label="Download PUBG Mobile Flash IPA">DOWNLOAD IPA</a>
+          </div>
+        </article>
+
+        <article class="app-card">
+          <div class="app-info">
+            <div class="app-icon">T</div>
+            <div class="app-copy">
+              <h2>PUBG TOOL</h2>
+              <div class="meta">v2.0&nbsp; · &nbsp;com.apple.mobile.MobileHouseArrest</div>
+              <p class="description">Utility listing. Only install software from sources you trust.</p>
+            </div>
+          </div>
+          <div class="actions">
+            <a class="btn btn-primary" href="#" aria-label="Install PUBG Tool">INSTALL</a>
+            <a class="btn" href="#" aria-label="Certificate information for PUBG Tool">CERTIFICATE INFO</a>
+            <a class="btn" href="#" aria-label="Download PUBG Tool IPA">DOWNLOAD IPA</a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <aside class="notice">
+      <strong>Installation information</strong><br>
+      Open this portal on your iPhone or iPad. Install only profiles and apps from sources you trust.
+      If iOS displays a profile or certificate warning, review the publisher and details before proceeding.
+    </aside>
+
+    <footer>
+      <div>ULTRA iOS · Official Portal</div>
+      <div style="margin-top:7px"><a href="https://ultraios.com">ultraios.com</a></div>
+    </footer>
+  </main>
+</body>
+</html>
