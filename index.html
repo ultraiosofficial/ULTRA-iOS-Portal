@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,16 +6,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#07000d">
 <title>ULTRA iOS — Installation Portal</title>
+
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html{min-height:100%;background:#07000d}
-body{min-height:100vh;min-height:100dvh;overflow-x:hidden;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Inter,Arial,sans-serif;background:radial-gradient(ellipse at 50% 5%,rgba(174,0,255,.27),transparent 38%),radial-gradient(ellipse at 100% 65%,rgba(255,0,210,.13),transparent 38%),radial-gradient(ellipse at 0% 75%,rgba(0,180,255,.09),transparent 35%),#07000d}
+body{
+min-height:100vh;min-height:100dvh;overflow-x:hidden;color:#fff;
+font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",Arial,sans-serif;
+background:radial-gradient(ellipse at 50% 5%,rgba(174,0,255,.27),transparent 38%),radial-gradient(ellipse at 100% 65%,rgba(255,0,210,.13),transparent 38%),radial-gradient(ellipse at 0% 75%,rgba(0,180,255,.09),transparent 35%),#07000d
+}
 .bg-glow{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
 .glow{position:absolute;width:420px;height:420px;border-radius:50%;filter:blur(110px);opacity:.16}
-.glow.one{top:-180px;left:-150px;background:#a000ff}.glow.two{right:-200px;top:35%;background:#00d9ff}.glow.three{bottom:-200px;left:25%;background:#d000ff}
+.glow.one{top:-180px;left:-150px;background:#a000ff}
+.glow.two{right:-200px;top:35%;background:#00d9ff}
+.glow.three{bottom:-200px;left:25%;background:#d000ff}
 .grid{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.12;background-image:linear-gradient(rgba(174,0,255,.18) 1px,transparent 1px),linear-gradient(90deg,rgba(174,0,255,.18) 1px,transparent 1px);background-size:45px 45px;mask-image:linear-gradient(to bottom,transparent,black 15%,black 85%,transparent)}
 .scanline{position:fixed;left:0;right:0;top:-20%;height:1px;z-index:1;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(157,0,255,.8),rgba(0,217,255,.8),transparent);box-shadow:0 0 15px rgba(157,0,255,.7),0 0 25px rgba(0,217,255,.5);animation:scan 8s linear infinite}
-@keyframes scan{from{transform:translateY(0)}to{transform:translateY(140vh)}}
+@keyframes scan{to{transform:translateY(140vh)}}
 #particles{position:fixed;inset:0;z-index:0;pointer-events:none}
 .page{position:relative;z-index:2;width:min(92%,900px);min-height:100vh;min-height:100dvh;margin:0 auto;padding:clamp(25px,5vh,55px) 0 25px;display:flex;flex-direction:column}
 .hero{text-align:center;padding:clamp(25px,5vh,55px) 10px 55px}
@@ -22,265 +30,307 @@ body{min-height:100vh;min-height:100dvh;overflow-x:hidden;color:#fff;font-family
 .logo-wrap:before{content:"";position:absolute;inset:-12px;border-radius:38px;border:1px solid rgba(200,0,255,.45);box-shadow:0 0 35px rgba(180,0,255,.3),inset 0 0 25px rgba(180,0,255,.16);animation:logoPulse 3s ease-in-out infinite alternate}
 .logo-wrap:after{content:"";position:absolute;inset:-23px;border-radius:48px;border:1px dashed rgba(190,0,255,.25);animation:orbit 14s linear infinite}
 .logo{width:132px;height:132px;object-fit:cover;border-radius:32px;position:relative;z-index:1;box-shadow:0 0 35px rgba(190,0,255,.4),0 15px 40px rgba(0,0,0,.3);animation:float 4s ease-in-out infinite}
-@keyframes logoPulse{from{transform:scale(.98);opacity:.5}to{transform:scale(1.08);opacity:1}}@keyframes orbit{to{transform:rotate(360deg)}}@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes logoPulse{to{transform:scale(1.08);opacity:1}}
+@keyframes orbit{to{transform:rotate(360deg)}}
+@keyframes float{50%{transform:translateY(-8px)}}
 h1{margin-top:35px;font-size:clamp(42px,8vw,68px);line-height:1;font-weight:950;letter-spacing:-2px;background:linear-gradient(100deg,#fff 8%,#d45cff 48%,#00d9ff 95%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 24px rgba(180,0,255,.2))}
 .subtitle{margin-top:17px;color:rgba(255,255,255,.52);font-size:clamp(10px,2vw,13px);font-weight:800;letter-spacing:3px}
-.status{display:inline-flex;align-items:center;gap:10px;margin-top:27px;padding:12px 20px;border:1px solid rgba(0,255,180,.23);border-radius:100px;background:rgba(0,255,180,.045);color:rgba(190,255,235,.85);font-size:11px;font-weight:850;letter-spacing:2px;box-shadow:0 0 22px rgba(0,255,180,.06)}
-.status-dot{width:8px;height:8px;border-radius:50%;background:#00ffad;box-shadow:0 0 12px #00ffad;animation:pulse 1.4s ease-in-out infinite}@keyframes pulse{50%{opacity:.35;transform:scale(.7)}}
+.status{display:inline-flex;align-items:center;gap:10px;margin-top:27px;padding:12px 20px;border:1px solid rgba(0,255,180,.23);border-radius:100px;background:rgba(0,255,180,.045);color:rgba(190,255,235,.85);font-size:11px;font-weight:850;letter-spacing:2px}
+.status-dot{width:8px;height:8px;border-radius:50%;background:#00ffad;box-shadow:0 0 12px #00ffad;animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35;transform:scale(.7)}}
 .section-heading{display:flex;align-items:center;gap:16px;margin:0 0 22px;color:rgba(255,255,255,.76);font-size:12px;font-weight:900;letter-spacing:2.5px;text-transform:uppercase}
 .section-heading:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(190,0,255,.75),transparent)}
 .energy-icon{position:relative;width:28px;height:28px;flex-shrink:0;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle,rgba(210,80,255,.4),rgba(120,0,255,.12),transparent 75%);box-shadow:0 0 15px rgba(190,0,255,.5);animation:energy 2s ease-in-out infinite}
 .energy-icon:before{content:"";position:absolute;inset:-4px;border:1px solid rgba(200,90,255,.65);border-radius:50%;border-top-color:#00d9ff;animation:orbit 3s linear infinite}
-.energy-core{color:#fff;font-size:19px;text-shadow:0 0 8px #d45cff,0 0 18px #a000ff}@keyframes energy{50%{transform:scale(1.12);box-shadow:0 0 25px rgba(190,0,255,.8)}}
+.energy-core{color:#fff;font-size:19px;text-shadow:0 0 8px #d45cff,0 0 18px #a000ff}
+@keyframes energy{50%{transform:scale(1.12)}}
+
 .game-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
-.game-card,.profile-card,.guide{position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.11);border-radius:25px;background:linear-gradient(115deg,rgba(160,0,255,.17),rgba(255,255,255,.035),rgba(0,190,255,.08));box-shadow:0 20px 55px rgba(0,0,0,.27),inset 0 1px 0 rgba(255,255,255,.07);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
+.game-card,.guide{position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.11);border-radius:25px;background:linear-gradient(115deg,rgba(160,0,255,.17),rgba(255,255,255,.035),rgba(0,190,255,.08));box-shadow:0 20px 55px rgba(0,0,0,.27),inset 0 1px 0 rgba(255,255,255,.07);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
 .game-card{padding:19px;min-width:0;transition:transform .2s,border-color .2s}
 .game-card:active{transform:scale(.98)}
-.game-card:before,.profile-card:before{content:"";position:absolute;width:240px;height:240px;top:-190px;left:30%;border-radius:50%;background:rgba(175,0,255,.2);filter:blur(55px);pointer-events:none}
+.game-card:before{content:"";position:absolute;width:240px;height:240px;top:-190px;left:30%;border-radius:50%;background:rgba(175,0,255,.2);filter:blur(55px);pointer-events:none}
 .game-top{display:flex;align-items:center;gap:13px;position:relative;z-index:1}
-.game-art{width:62px;height:62px;flex-shrink:0;display:grid;place-items:center;border-radius:18px;border:1px solid rgba(190,0,255,.35);background:linear-gradient(145deg,rgba(170,0,255,.34),rgba(0,170,255,.14));box-shadow:0 0 25px rgba(170,0,255,.18);font-size:29px;font-weight:900}
-.game-info{min-width:0}.game-info h2{font-size:16px;font-weight:900;line-height:1.25}.game-info p{margin-top:6px;color:rgba(255,255,255,.48);font-size:11px;line-height:1.4}
+.game-art{width:62px;height:62px;flex-shrink:0;border-radius:17px;border:1px solid rgba(190,0,255,.4);background:linear-gradient(145deg,rgba(170,0,255,.3),rgba(0,170,255,.14));box-shadow:0 0 25px rgba(170,0,255,.2);overflow:hidden}
+.game-art img{width:100%;height:100%;object-fit:cover;display:block}
+.game-art-label{width:100%;height:100%;display:grid;place-items:center;font-size:21px;font-weight:950;color:#fff;text-shadow:0 0 12px #d45cff}
+.game-info{min-width:0}
+.game-info h2{font-size:16px;font-weight:900;line-height:1.25}
+.game-info p{margin-top:6px;color:rgba(255,255,255,.48);font-size:11px;line-height:1.4}
 .game-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:18px;position:relative;z-index:2}
 .btn{display:flex;align-items:center;justify-content:center;min-height:43px;padding:8px 9px;border:1px solid rgba(0,255,170,.42);border-radius:13px;background:linear-gradient(135deg,rgba(0,255,170,.16),rgba(0,180,255,.09));color:#aaffdf;text-decoration:none;text-align:center;font-size:10px;font-weight:900;letter-spacing:.7px;transition:.2s}
 .btn.secondary{border-color:rgba(190,0,255,.45);background:linear-gradient(135deg,rgba(170,0,255,.2),rgba(0,180,255,.08));color:#e8c5ff}
 .btn:active{transform:scale(.95)}
-.profile-card{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:115px;padding:22px;margin-top:2px}
-.profile-info{display:flex;align-items:center;gap:16px;min-width:0;position:relative;z-index:1}
-.profile-icon{width:60px;height:60px;flex-shrink:0;display:grid;place-items:center;border-radius:19px;border:1px solid rgba(190,0,255,.32);background:linear-gradient(145deg,rgba(170,0,255,.3),rgba(0,170,255,.12));color:white;font-size:36px}
-.profile-text h2{font-size:17px;font-weight:900}.profile-text p{margin-top:7px;color:rgba(255,255,255,.48);font-size:11px;line-height:1.5}
-.profile-btn{position:relative;z-index:2;display:inline-flex;align-items:center;justify-content:center;min-width:100px;min-height:46px;padding:0 17px;border:1px solid rgba(0,255,170,.48);border-radius:15px;background:linear-gradient(135deg,rgba(0,255,170,.17),rgba(0,180,255,.1));color:#aaffdf;text-decoration:none;font-size:11px;font-weight:950;letter-spacing:1.4px}
+.own-cert-btn{grid-column:2;grid-row:1;display:flex;align-items:center;justify-content:center;gap:5px;min-height:43px;padding:7px 5px;border:1px solid rgba(190,100,255,.4);border-radius:13px;background:linear-gradient(100deg,rgba(155,0,255,.18),rgba(0,190,255,.09));color:#e4c5ff;text-decoration:none;text-align:center;font-size:9px;font-weight:900;letter-spacing:.3px;transition:.2s}
+.install-btn{grid-column:1/-1;grid-row:2}
+.own-cert-btn:active{transform:scale(.96);border-color:#00d9ff}
+
 .guide{margin-top:28px;padding:23px 21px}
 .guide-title{display:flex;align-items:center;gap:13px;margin-bottom:22px;font-size:16px;font-weight:900}
 .reactor{position:relative;width:40px;height:40px;flex-shrink:0;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle,rgba(180,0,255,.3),rgba(0,190,255,.08) 55%,transparent 75%);filter:drop-shadow(0 0 10px rgba(170,0,255,.6));animation:energy 2.5s ease-in-out infinite}
-.reactor i{position:absolute;width:34px;height:14px;border:1.5px solid #c45cff;border-radius:50%;animation:orbit 3s linear infinite}.reactor i:nth-child(2){border-color:#00d9ff;transform:rotate(60deg)}.reactor i:nth-child(3){border-color:#ff54db;transform:rotate(-60deg);animation-duration:4s}.reactor b{width:9px;height:9px;border-radius:50%;background:#fff;box-shadow:0 0 15px #00d9ff,0 0 25px #a000ff}
-.guide-list{list-style:none;display:flex;flex-direction:column;gap:15px}.guide-list li{display:flex;align-items:flex-start;gap:13px;color:rgba(255,255,255,.76);font-size:12px;line-height:1.7}
+.reactor i{position:absolute;width:34px;height:14px;border:1.5px solid #c45cff;border-radius:50%;animation:orbit 3s linear infinite}
+.reactor i:nth-child(2){border-color:#00d9ff;transform:rotate(60deg)}
+.reactor i:nth-child(3){border-color:#ff54db;transform:rotate(-60deg);animation-duration:4s}
+.reactor b{width:9px;height:9px;border-radius:50%;background:#fff;box-shadow:0 0 15px #00d9ff}
+.guide-list{list-style:none;display:flex;flex-direction:column;gap:15px}
+.guide-list li{display:flex;align-items:flex-start;gap:13px;color:rgba(255,255,255,.76);font-size:12px;line-height:1.7}
 .step{width:26px;height:26px;flex-shrink:0;display:grid;place-items:center;border:1px solid rgba(190,0,255,.35);border-radius:9px;background:rgba(160,0,255,.15);color:#e0a1ff;font-size:10px;font-weight:900}
-.guide-list strong{color:#fff}.guide-ending{margin-top:23px;padding-top:18px;border-top:1px solid rgba(190,0,255,.2);text-align:center;color:#dca0ff;font-size:12px;font-weight:950;letter-spacing:2px}
+.guide-list strong{color:#fff}
+.guide-ending{margin-top:23px;padding-top:18px;border-top:1px solid rgba(190,0,255,.2);text-align:center;color:#dca0ff;font-size:12px;font-weight:950;letter-spacing:2px}
 .footer{margin-top:auto;padding:55px 10px 15px;text-align:center;color:rgba(255,255,255,.26);font-size:10px;font-weight:800;letter-spacing:2px}
-@media(max-width:560px){.page{width:92%;padding-top:22px}.hero{padding:30px 8px 48px}.logo-wrap,.logo{width:112px;height:112px}.logo{border-radius:27px}.hero h1{margin-top:31px;font-size:43px}.subtitle{letter-spacing:2px}.game-grid{gap:12px}.game-card{padding:13px;border-radius:21px}.game-top{gap:10px}.game-art{width:48px;height:48px;border-radius:14px;font-size:23px}.game-info h2{font-size:13px}.game-info p{font-size:10px}.game-actions{gap:6px;margin-top:14px}.btn{font-size:9px;min-height:41px;padding:7px 4px;letter-spacing:.3px}.profile-card{padding:16px;gap:9px;border-radius:22px}.profile-info{gap:11px}.profile-icon{width:49px;height:49px;font-size:29px;border-radius:15px}.profile-text h2{font-size:13px}.profile-text p{font-size:10px}.profile-btn{min-width:78px;min-height:42px;padding:0 10px;font-size:10px}.guide{padding:20px 16px}.guide-title{font-size:14px}.guide-list li{font-size:11px;gap:10px}.step{width:24px;height:24px}.guide-ending{font-size:11px;letter-spacing:1.3px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+
+@media(max-width:560px){
+.page{width:92%;padding-top:22px}
+.hero{padding:30px 8px 48px}
+.logo-wrap,.logo{width:112px;height:112px}
+.logo{border-radius:27px}
+.hero h1{margin-top:31px;font-size:43px}
+.subtitle{letter-spacing:2px}
+.game-grid{gap:12px}
+.game-card{padding:13px;border-radius:21px}
+.game-top{gap:10px}
+.game-art{width:48px;height:48px;border-radius:14px}
+.game-info h2{font-size:13px}
+.game-info p{font-size:10px}
+.game-actions{gap:6px;margin-top:14px}
+.btn{font-size:9px;min-height:41px;padding:7px 4px;letter-spacing:.3px}
+.own-cert-btn{font-size:8px;min-height:41px;padding:5px 2px;letter-spacing:0}
+.guide{padding:20px 16px}
+.guide-title{font-size:14px}
+.guide-list li{font-size:11px;gap:10px}
+.step{width:24px;height:24px}
+.guide-ending{font-size:11px;letter-spacing:1.3px}
+}
+@media(prefers-reduced-motion:reduce){
+*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}
+}
 </style>
 </head>
+
 <body>
-<div class="bg-glow"><div class="glow one"></div><div class="glow two"></div><div class="glow three"></div></div>
-<div class="grid"></div><div class="scanline"></div><canvas id="particles"></canvas>
+<div class="bg-glow">
+<div class="glow one"></div>
+<div class="glow two"></div>
+<div class="glow three"></div>
+</div>
+<div class="grid"></div>
+<div class="scanline"></div>
+<canvas id="particles"></canvas>
 
 <main class="page">
 
 <section class="hero">
-  <div class="logo-wrap"><img src="ultra-logo.png" class="logo" alt="ULTRA iOS Logo"></div>
-  <h1>ULTRA iOS</h1>
-  <p class="subtitle">PREMIUM iOS INSTALLATION HUB</p>
-  <div class="status"><span class="status-dot"></span>SYSTEM ONLINE</div>
+<div class="logo-wrap">
+<img src="ultra-logo.png" class="logo" alt="ULTRA iOS Logo">
+</div>
+<h1>ULTRA iOS</h1>
+<p class="subtitle">PREMIUM iOS INSTALLATION HUB</p>
+<div class="status"><span class="status-dot"></span>SYSTEM ONLINE</div>
 </section>
 
 <div class="section-heading">
-  <span class="energy-icon"><span class="energy-core">✦</span></span>
-  AVAILABLE GAMES
+<span class="energy-icon"><span class="energy-core">✦</span></span>
+AVAILABLE GAMES
 </div>
 
 <section class="game-grid">
 
-  <article class="game-card">
-    <div class="game-top">
-      <div class="game-art">B</div>
-      <div class="game-info"><h2>BGMI</h2><p>Battlegrounds Mobile India</p></div>
-    </div>
-    <div class="game-actions">
-      <a class="btn" href="game.html?game=bgmi">INSTALL</a>
-      <a class="btn secondary" href="game.html?game=bgmi">DOWNLOAD IPA</a>
-    </div>
-  </article>
-
-  <article class="game-card">
-    <div class="game-top">
-      <div class="game-art">P</div>
-      <div class="game-info"><h2>PUBG MOBILE</h2><p>Global Version</p></div>
-    </div>
-    <div class="game-actions">
-      <a class="btn" href="game.html?game=pubg">INSTALL</a>
-      <a class="btn secondary" href="game.html?game=pubg">DOWNLOAD IPA</a>
-    </div>
-  </article>
-
-  <article class="game-card">
-    <div class="game-top">
-      <div class="game-art">KR</div>
-      <div class="game-info"><h2>PUBG MOBILE KR</h2><p>Korean Version</p></div>
-    </div>
-    <div class="game-actions">
-      <a class="btn" href="game.html?game=pubg-kr">INSTALL</a>
-      <a class="btn secondary" href="game.html?game=pubg-kr">DOWNLOAD IPA</a>
-    </div>
-  </article>
-
-  <article class="game-card">
-    <div class="game-top">
-      <div class="game-art">TW</div>
-      <div class="game-info"><h2>PUBG MOBILE TW</h2><p>Taiwan Version</p></div>
-    </div>
-    <div class="game-actions">
-      <a class="btn" href="game.html?game=pubg-tw">INSTALL</a>
-      <a class="btn secondary" href="game.html?game=pubg-tw">DOWNLOAD IPA</a>
-    </div>
-  </article>
-
-  <article class="game-card">
-    <div class="game-top">
-      <div class="game-art">DF</div>
-      <div class="game-info"><h2>DELTA FORCE</h2><p>Global Version</p></div>
-    </div>
-    <div class="game-actions">
-      <a class="btn" href="game.html?game=delta-force">INSTALL</a>
-      <a class="btn secondary" href="game.html?game=delta-force">DOWNLOAD IPA</a>
-    </div>
-  </article>
-
-  <article class="game-card">
-    <div class="game-top">
-      <div class="game-art">CN</div>
-      <div class="game-info"><h2>DELTA FORCE CN</h2><p>China Version</p></div>
-    </div>
-    <div class="game-actions">
-      <a class="btn" href="game.html?game=delta-force-cn">INSTALL</a>
-      <a class="btn secondary" href="game.html?game=delta-force-cn">DOWNLOAD IPA</a>
-    </div>
-  </article>
-
-</section>
-
-<!-- CERTIFICATE OPTIONS -->
-
-<div class="section-heading" style="margin-top:35px">
-  <span class="energy-icon"><span class="energy-core">✦</span></span>
-  CERTIFICATE OPTIONS
+<!-- BGMI -->
+<article class="game-card">
+<div class="game-top">
+<div class="game-art"></div>
+<div class="game-info">
+<h2>BGMI</h2><p>Battlegrounds Mobile India</p>
 </div>
+</div>
+<div class="game-actions">
+<a class="btn secondary" href="game.html?game=bgmi">DOWNLOAD IPA</a>
+<a class="own-cert-btn" href="own-certificate.html">🔐 USE YOUR OWN CERTIFICATE</a>
+<a class="btn install-btn" href="game.html?game=bgmi">INSTALL</a>
+</div>
+</article>
 
-<section class="game-grid">
+<!-- PUBG MOBILE -->
+<article class="game-card">
+<div class="game-top">
+<div class="game-art"></div>
+<div class="game-info">
+<h2>PUBG MOBILE</h2><p>Global Version</p>
+</div>
+</div>
+<div class="game-actions">
+<a class="btn secondary" href="game.html?game=pubg">DOWNLOAD IPA</a>
+<a class="own-cert-btn" href="own-certificate.html">🔐 USE YOUR OWN CERTIFICATE</a>
+<a class="btn install-btn" href="game.html?game=pubg">INSTALL</a>
+</div>
+</article>
 
-  <!-- USE OWN CERTIFICATE -->
+<!-- PUBG KR -->
+<article class="game-card">
+<div class="game-top">
+<div class="game-art"></div>
+<div class="game-info">
+<h2>PUBG MOBILE KR</h2><p>Korean Version</p>
+</div>
+</div>
+<div class="game-actions">
+<a class="btn secondary" href="game.html?game=pubg-kr">DOWNLOAD IPA</a>
+<a class="own-cert-btn" href="own-certificate.html">🔐 USE YOUR OWN CERTIFICATE</a>
+<a class="btn install-btn" href="game.html?game=pubg-kr">INSTALL</a>
+</div>
+</article>
 
-  <article class="game-card">
-    <div class="game-top">
-      <div class="game-art">🔐</div>
-      <div class="game-info">
-        <h2>USE OWN CERTIFICATE</h2>
-        <p>Install using your personal certificate</p>
-      </div>
-    </div>
+<!-- PUBG TW -->
+<article class="game-card">
+<div class="game-top">
+<div class="game-art"></div>
+<div class="game-info">
+<h2>PUBG MOBILE TW</h2><p>Taiwan Version</p>
+</div>
+</div>
+<div class="game-actions">
+<a class="btn secondary" href="game.html?game=pubg-tw">DOWNLOAD IPA</a>
+<a class="own-cert-btn" href="own-certificate.html">🔐 USE YOUR OWN CERTIFICATE</a>
+<a class="btn install-btn" href="game.html?game=pubg-tw">INSTALL</a>
+</div>
+</article>
 
-    <div class="game-actions">
-      <a class="btn" href="own-certificate.html">USE CERTIFICATE</a>
-    </div>
-  </article>
+<!-- PUBG MOBILE VNG -->
+<article class="game-card">
+<div class="game-top">
+<div class="game-art"></div>
+<div class="game-info">
+<h2>PUBG MOBILE VNG</h2><p>Vietnam Version</p>
+</div>
+</div>
+<div class="game-actions">
+<a class="btn secondary" href="game.html?game=pubg-vng">DOWNLOAD IPA</a>
+<a class="own-cert-btn" href="own-certificate.html">🔐 USE YOUR OWN CERTIFICATE</a>
+<a class="btn install-btn" href="game.html?game=pubg-vng">INSTALL</a>
+</div>
+</article>
 
-  <!-- REMOVE CONFIGURATION PROFILE -->
+<!-- DELTA FORCE -->
+<article class="game-card">
+<div class="game-top">
+<div class="game-art"></div>
+<div class="game-info">
+<h2>DELTA FORCE</h2><p>Global Version</p>
+</div>
+</div>
+<div class="game-actions">
+<a class="btn secondary" href="game.html?game=delta-force">DOWNLOAD IPA</a>
+<a class="own-cert-btn" href="own-certificate.html">🔐 USE YOUR OWN CERTIFICATE</a>
+<a class="btn install-btn" href="game.html?game=delta-force">INSTALL</a>
+</div>
+</article>
 
-  <article class="game-card">
-    <div class="game-top">
-      <div class="game-art">🗑️</div>
-      <div class="game-info">
-        <h2>REMOVE PROFILE</h2>
-        <p>Remove the existing ULTRA iOS configuration profile</p>
-      </div>
-    </div>
+<!-- DELTA FORCE CN -->
+<article class="game-card">
+<div class="game-top">
+<div class="game-art"></div>
+<div class="game-info">
+<h2>DELTA FORCE CN</h2><p>China Version</p>
+</div>
+</div>
+<div class="game-actions">
+<a class="btn secondary" href="game.html?game=delta-force-cn">DOWNLOAD IPA</a>
+<a class="own-cert-btn" href="own-certificate.html">🔐 USE YOUR OWN CERTIFICATE</a>
+<a class="btn install-btn" href="game.html?game=delta-force-cn">INSTALL</a>
+</div>
+</article>
 
-    <div class="game-actions">
-      <a class="btn secondary" href="profile-removal.html">HOW TO REMOVE</a>
-    </div>
-  </article>
+<!-- FREE FIRE INDIA -->
+<article class="game-card">
+<div class="game-top">
+<div class="game-art"></div>
+<div class="game-info">
+<h2>FREE FIRE INDIA</h2><p>India Version</p>
+</div>
+</div>
+<div class="game-actions">
+<a class="btn secondary" href="game.html?game=free-fire-india">DOWNLOAD IPA</a>
+<a class="own-cert-btn" href="own-certificate.html">🔐 USE YOUR OWN CERTIFICATE</a>
+<a class="btn install-btn" href="game.html?game=free-fire-india">INSTALL</a>
+</div>
+</article>
 
 </section>
-
-<!-- INSTALLATION GUIDE -->
 
 <section class="guide">
-  <h2 class="guide-title">
-    <span class="reactor"><i></i><i></i><i></i><b></b></span>
-    ULTRA iOS Installation Guide
-  </h2>
-
-  <ol class="guide-list">
-    <li><span class="step">01</span><span>Select your preferred game and tap <strong>Install</strong> or <strong>Download IPA</strong>.</span></li>
-    <li><span class="step">02</span><span>For OTA installation, follow the on-screen installation instructions.</span></li>
-    <li><span class="step">03</span><span>For IPA downloads, save the package to your device and install it using a compatible signing or installation method.</span></li>
-    <li><span class="step">04</span><span>Only install packages and profiles from sources you trust.</span></li>
-  </ol>
-
-  <div class="guide-ending">⸻ ULTRA iOS IS THE FUTURE ⸻</div>
+<h2 class="guide-title">
+<span class="reactor"><i></i><i></i><i></i><b></b></span>
+ULTRA iOS Installation Guide
+</h2>
+<ol class="guide-list">
+<li><span class="step">01</span><span><strong>DIRECT INSTALL:</strong> Tap <strong>Install</strong> to start installing the selected app directly on your iPhone or iPad.</span></li>
+<li><span class="step">02</span><span><strong>DOWNLOAD IPA:</strong> Tap <strong>Download IPA</strong> to save the app package and install it using a compatible installer.</span></li>
+<li><span class="step">03</span><span><strong>USE YOUR OWN CERTIFICATE:</strong> Upload your <strong>P12 Certificate</strong> and <strong>Mobile Provisioning Profile</strong> to sign and install the IPA with your own certificate.</span></li>
+</ol>
+<div class="guide-ending">⸻ ULTRA iOS IS THE FUTURE ⸻</div>
 </section>
 
 <footer class="footer">
-  © 2026 ULTRA iOS · ALL SYSTEMS OPERATIONAL
+© 2026 ULTRA iOS · ALL SYSTEMS OPERATIONAL
 </footer>
 
 </main>
 
 <script>
-const canvas=document.getElementById("particles"),ctx=canvas.getContext("2d");let particles=[],w=0,h=0,raf;
+const canvas=document.getElementById("particles");
+const ctx=canvas.getContext("2d");
+let particles=[],w=0,h=0,raf;
 
 function resize(){
-  const dpr=Math.min(devicePixelRatio||1,2);
-  w=innerWidth;
-  h=innerHeight;
-  canvas.width=w*dpr;
-  canvas.height=h*dpr;
-  canvas.style.width=w+"px";
-  canvas.style.height=h+"px";
-  ctx.setTransform(dpr,0,0,dpr,0,0)
+const dpr=Math.min(devicePixelRatio||1,2);
+w=innerWidth;h=innerHeight;
+canvas.width=w*dpr;canvas.height=h*dpr;
+canvas.style.width=w+"px";
+canvas.style.height=h+"px";
+ctx.setTransform(dpr,0,0,dpr,0,0);
 }
 
 function create(){
-  particles=[];
-  const n=Math.min(75,Math.max(30,Math.floor(w/5)));
-  for(let i=0;i<n;i++)
-    particles.push({
-      x:Math.random()*w,
-      y:Math.random()*h,
-      r:Math.random()*1.5+.4,
-      s:Math.random()*.3+.08,
-      d:(Math.random()-.5)*.2,
-      a:Math.random()*.55+.15
-    })
+particles=[];
+const n=Math.min(75,Math.max(30,Math.floor(w/5)));
+for(let i=0;i<n;i++){
+particles.push({
+x:Math.random()*w,y:Math.random()*h,
+r:Math.random()*1.5+.4,
+s:Math.random()*.3+.08,
+d:(Math.random()-.5)*.2,
+a:Math.random()*.55+.15
+});
+}
 }
 
 function draw(){
-  ctx.clearRect(0,0,w,h);
-  for(const p of particles){
-    p.y-=p.s;
-    p.x+=p.d;
-    if(p.y<-10){
-      p.y=h+10;
-      p.x=Math.random()*w
-    }
-    if(p.x<-10)p.x=w+10;
-    if(p.x>w+10)p.x=-10;
-
-    ctx.beginPath();
-    ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
-    ctx.fillStyle=`rgba(200,150,255,${p.a})`;
-    ctx.shadowBlur=9;
-    ctx.shadowColor="rgba(180,0,255,.8)";
-    ctx.fill()
-  }
-  raf=requestAnimationFrame(draw)
+ctx.clearRect(0,0,w,h);
+for(const p of particles){
+p.y-=p.s;p.x+=p.d;
+if(p.y<-10){p.y=h+10;p.x=Math.random()*w}
+if(p.x<-10)p.x=w+10;
+if(p.x>w+10)p.x=-10;
+ctx.beginPath();
+ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+ctx.fillStyle=`rgba(200,150,255,${p.a})`;
+ctx.shadowBlur=9;
+ctx.shadowColor="rgba(180,0,255,.8)";
+ctx.fill();
+}
+raf=requestAnimationFrame(draw);
 }
 
-resize();
-create();
-draw();
+resize();create();draw();
 
 let timer;
 addEventListener("resize",()=>{
-  clearTimeout(timer);
-  timer=setTimeout(()=>{
-    cancelAnimationFrame(raf);
-    resize();
-    create();
-    draw()
-  },150)
+clearTimeout(timer);
+timer=setTimeout(()=>{
+cancelAnimationFrame(raf);
+resize();create();draw();
+},150);
 });
 </script>
-
 </body>
 </html>
