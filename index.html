@@ -1,221 +1,111 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#100b1d">
-  <meta name="description" content="ULTRA iOS application portal">
-  <title>ULTRA iOS — App Portal</title>
-  <style>
-    :root {
-      color-scheme: dark;
-      --bg: #090711;
-      --panel: #151020;
-      --panel-2: #1b1429;
-      --border: rgba(190, 153, 255, .16);
-      --purple: #a879ff;
-      --purple-2: #7c4de0;
-      --text: #f5f0ff;
-      --muted: #a79bb9;
-      --soft: #d3c5e8;
-      --glow: rgba(155, 105, 255, .22);
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      background:
-        radial-gradient(ellipse at 50% -15%, rgba(129, 76, 220, .25), transparent 48%),
-        radial-gradient(ellipse at 100% 55%, rgba(88, 50, 145, .10), transparent 42%),
-        var(--bg);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-      -webkit-font-smoothing: antialiased;
-    }
-    .wrap { width: min(100% - 34px, 900px); margin: 0 auto; padding: 48px 0 34px; }
-    header { text-align: center; margin-bottom: 42px; }
-    .brand-mark {
-      width: 54px; height: 54px; margin: 0 auto 15px; border-radius: 17px;
-      display: grid; place-items: center; overflow: hidden;
-      background: linear-gradient(145deg, #2a1b43, #120d1d);
-      border: 1px solid rgba(190,153,255,.3);
-      box-shadow: 0 0 35px var(--glow);
-    }
-    .brand-mark img { width: 100%; height: 100%; object-fit: cover; }
-    .brand-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: #bb91ff; margin: 0 11px 2px 0; box-shadow: 0 0 13px #ad7aff; }
-    h1 { margin: 0; font-size: clamp(22px, 4vw, 30px); letter-spacing: .17em; font-weight: 800; }
-    .subtitle { color: var(--muted); margin: 10px 0 0; font-size: 14px; }
-    .eyebrow { color: #b9a5d5; font-size: 12px; font-weight: 750; letter-spacing: .18em; margin: 0 0 15px 2px; }
-    .app-list { display: grid; gap: 14px; }
-    .app-card {
-      display: grid; grid-template-columns: minmax(0, 1fr) 210px; gap: 20px;
-      align-items: center; padding: 20px; border-radius: 21px;
-      background: linear-gradient(135deg, rgba(29,22,43,.97), rgba(17,14,27,.98));
-      border: 1px solid var(--border);
-      box-shadow: 0 12px 32px rgba(0,0,0,.18), inset 0 1px 0 rgba(255,255,255,.025);
-      transition: border-color .2s ease, transform .2s ease;
-    }
-    .app-card:hover { border-color: rgba(184,143,255,.42); transform: translateY(-2px); }
-    .app-info { display: flex; align-items: center; gap: 16px; min-width: 0; }
-    .app-icon {
-      flex: 0 0 64px; width: 64px; height: 64px; border-radius: 17px;
-      display: grid; place-items: center; overflow: hidden;
-      background: linear-gradient(145deg, #3a2856, #171020);
-      border: 1px solid rgba(199,166,255,.2);
-      color: #e8d9ff; font-size: 22px; font-weight: 800;
-    }
-    .app-icon img { width: 100%; height: 100%; object-fit: cover; }
-    .app-copy { min-width: 0; }
-    .app-copy h2 { margin: 0 0 5px; font-size: 17px; font-weight: 750; }
-    .meta { color: #b7a8ca; font: 12px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; overflow-wrap: anywhere; }
-    .description { color: #9488a5; font-size: 13px; line-height: 1.5; margin: 7px 0 0; }
-    .actions { display: grid; gap: 8px; }
-    .btn {
-      min-height: 42px; border-radius: 13px; display: flex; align-items: center; justify-content: center;
-      text-decoration: none; text-align: center; padding: 10px 12px;
-      font-size: 11px; letter-spacing: .09em; font-weight: 800;
-      color: #f7f1ff; border: 1px solid rgba(193,161,255,.22);
-      background: rgba(255,255,255,.025); transition: .2s ease;
-    }
-    .btn:hover { border-color: rgba(198,165,255,.6); background: rgba(166,119,255,.10); }
-    .btn-primary {
-      color: #160d25; border: 0;
-      background: linear-gradient(105deg, #c49aff, #9c6af0 60%, #8652df);
-      box-shadow: 0 7px 22px rgba(141,87,230,.22);
-      font-size: 12px; min-height: 46px;
-    }
-    .btn-primary:hover { filter: brightness(1.08); background: linear-gradient(105deg, #d0b0ff, #a779f5); }
-    .notice {
-      margin-top: 28px; padding: 16px 18px; border-radius: 15px;
-      border: 1px solid rgba(192,151,255,.18);
-      background: rgba(100,67,145,.09); color: #c5b6d8;
-      font-size: 12px; line-height: 1.65;
-    }
-    .notice strong { color: #e5d7f8; }
-    footer { text-align: center; color: #71677f; font-size: 11px; margin-top: 30px; letter-spacing: .04em; }
-    footer a { color: #b99aff; text-decoration: none; }
-    @media (max-width: 650px) {
-      .wrap { width: min(100% - 24px, 560px); padding-top: 35px; }
-      header { margin-bottom: 34px; }
-      .app-card { grid-template-columns: 1fr; gap: 16px; padding: 16px; border-radius: 18px; }
-      .app-info { gap: 13px; }
-      .app-icon { width: 58px; height: 58px; flex-basis: 58px; border-radius: 15px; }
-      .actions { grid-template-columns: 1fr 1fr; }
-      .btn-primary { grid-column: 1 / -1; }
-      .btn { min-height: 40px; font-size: 10px; }
-    }
-    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07000d">
+<title>ULTRA iOS — Installation Portal</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{min-height:100%;background:#07000d}
+body{min-height:100vh;min-height:100dvh;overflow-x:hidden;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Inter,Arial,sans-serif;background:radial-gradient(ellipse at 50% 5%,rgba(174,0,255,.27),transparent 38%),radial-gradient(ellipse at 100% 65%,rgba(255,0,210,.13),transparent 38%),radial-gradient(ellipse at 0% 75%,rgba(0,180,255,.09),transparent 35%),#07000d}
+.bg-glow{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.glow{position:absolute;width:420px;height:420px;border-radius:50%;filter:blur(110px);opacity:.16}
+.glow.one{top:-180px;left:-150px;background:#a000ff}.glow.two{right:-200px;top:35%;background:#00d9ff}.glow.three{bottom:-200px;left:25%;background:#d000ff}
+.grid{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.12;background-image:linear-gradient(rgba(174,0,255,.18) 1px,transparent 1px),linear-gradient(90deg,rgba(174,0,255,.18) 1px,transparent 1px);background-size:45px 45px;mask-image:linear-gradient(to bottom,transparent,black 15%,black 85%,transparent)}
+.scanline{position:fixed;left:0;right:0;top:-20%;height:1px;z-index:1;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(157,0,255,.8),rgba(0,217,255,.8),transparent);box-shadow:0 0 15px rgba(157,0,255,.7),0 0 25px rgba(0,217,255,.5);animation:scan 8s linear infinite}
+@keyframes scan{from{transform:translateY(0)}to{transform:translateY(140vh)}}
+#particles{position:fixed;inset:0;z-index:0;pointer-events:none}
+.page{position:relative;z-index:2;width:min(92%,900px);min-height:100vh;min-height:100dvh;margin:0 auto;padding:clamp(25px,5vh,55px) 0 25px;display:flex;flex-direction:column}
+.hero{text-align:center;padding:clamp(25px,5vh,55px) 10px 55px}
+.logo-wrap{position:relative;width:132px;height:132px;margin:0 auto;display:grid;place-items:center}
+.logo-wrap:before{content:"";position:absolute;inset:-12px;border-radius:38px;border:1px solid rgba(200,0,255,.45);box-shadow:0 0 35px rgba(180,0,255,.3),inset 0 0 25px rgba(180,0,255,.16);animation:logoPulse 3s ease-in-out infinite alternate}
+.logo-wrap:after{content:"";position:absolute;inset:-23px;border-radius:48px;border:1px dashed rgba(190,0,255,.25);animation:orbit 14s linear infinite}
+.logo{width:132px;height:132px;object-fit:cover;border-radius:32px;position:relative;z-index:1;box-shadow:0 0 35px rgba(190,0,255,.4),0 15px 40px rgba(0,0,0,.3);animation:float 4s ease-in-out infinite}
+@keyframes logoPulse{from{transform:scale(.98);opacity:.5}to{transform:scale(1.08);opacity:1}}@keyframes orbit{to{transform:rotate(360deg)}}@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+h1{margin-top:35px;font-size:clamp(42px,8vw,68px);line-height:1;font-weight:950;letter-spacing:-2px;background:linear-gradient(100deg,#fff 8%,#d45cff 48%,#00d9ff 95%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 24px rgba(180,0,255,.2))}
+.subtitle{margin-top:17px;color:rgba(255,255,255,.52);font-size:clamp(10px,2vw,13px);font-weight:800;letter-spacing:3px}
+.status{display:inline-flex;align-items:center;gap:10px;margin-top:27px;padding:12px 20px;border:1px solid rgba(0,255,180,.23);border-radius:100px;background:rgba(0,255,180,.045);color:rgba(190,255,235,.85);font-size:11px;font-weight:850;letter-spacing:2px;box-shadow:0 0 22px rgba(0,255,180,.06)}
+.status-dot{width:8px;height:8px;border-radius:50%;background:#00ffad;box-shadow:0 0 12px #00ffad;animation:pulse 1.4s ease-in-out infinite}@keyframes pulse{50%{opacity:.35;transform:scale(.7)}}
+.section-heading{display:flex;align-items:center;gap:16px;margin:0 0 22px;color:rgba(255,255,255,.76);font-size:12px;font-weight:900;letter-spacing:2.5px;text-transform:uppercase}
+.section-heading:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(190,0,255,.75),transparent)}
+.energy-icon{position:relative;width:28px;height:28px;flex-shrink:0;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle,rgba(210,80,255,.4),rgba(120,0,255,.12),transparent 75%);box-shadow:0 0 15px rgba(190,0,255,.5);animation:energy 2s ease-in-out infinite}
+.energy-icon:before{content:"";position:absolute;inset:-4px;border:1px solid rgba(200,90,255,.65);border-radius:50%;border-top-color:#00d9ff;animation:orbit 3s linear infinite}
+.energy-core{color:#fff;font-size:19px;text-shadow:0 0 8px #d45cff,0 0 18px #a000ff}@keyframes energy{50%{transform:scale(1.12);box-shadow:0 0 25px rgba(190,0,255,.8)}}
+.game-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
+.game-card,.profile-card,.guide{position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.11);border-radius:25px;background:linear-gradient(115deg,rgba(160,0,255,.17),rgba(255,255,255,.035),rgba(0,190,255,.08));box-shadow:0 20px 55px rgba(0,0,0,.27),inset 0 1px 0 rgba(255,255,255,.07);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
+.game-card{padding:19px;min-width:0;transition:transform .2s,border-color .2s}
+.game-card:active{transform:scale(.98)}
+.game-card:before,.profile-card:before{content:"";position:absolute;width:240px;height:240px;top:-190px;left:30%;border-radius:50%;background:rgba(175,0,255,.2);filter:blur(55px);pointer-events:none}
+.game-top{display:flex;align-items:center;gap:13px;position:relative;z-index:1}
+.game-art{width:62px;height:62px;flex-shrink:0;display:grid;place-items:center;border-radius:18px;border:1px solid rgba(190,0,255,.35);background:linear-gradient(145deg,rgba(170,0,255,.34),rgba(0,170,255,.14));box-shadow:0 0 25px rgba(170,0,255,.18);font-size:29px;font-weight:900}
+.game-info{min-width:0}.game-info h2{font-size:16px;font-weight:900;line-height:1.25}.game-info p{margin-top:6px;color:rgba(255,255,255,.48);font-size:11px;line-height:1.4}
+.game-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:18px;position:relative;z-index:2}
+.btn{display:flex;align-items:center;justify-content:center;min-height:43px;padding:8px 9px;border:1px solid rgba(0,255,170,.42);border-radius:13px;background:linear-gradient(135deg,rgba(0,255,170,.16),rgba(0,180,255,.09));color:#aaffdf;text-decoration:none;text-align:center;font-size:10px;font-weight:900;letter-spacing:.7px;transition:.2s}
+.btn.secondary{border-color:rgba(190,0,255,.45);background:linear-gradient(135deg,rgba(170,0,255,.2),rgba(0,180,255,.08));color:#e8c5ff}
+.btn:active{transform:scale(.95)}
+.profile-card{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:115px;padding:22px;margin-top:2px}
+.profile-info{display:flex;align-items:center;gap:16px;min-width:0;position:relative;z-index:1}
+.profile-icon{width:60px;height:60px;flex-shrink:0;display:grid;place-items:center;border-radius:19px;border:1px solid rgba(190,0,255,.32);background:linear-gradient(145deg,rgba(170,0,255,.3),rgba(0,170,255,.12));color:white;font-size:36px}
+.profile-text h2{font-size:17px;font-weight:900}.profile-text p{margin-top:7px;color:rgba(255,255,255,.48);font-size:11px;line-height:1.5}
+.profile-btn{position:relative;z-index:2;display:inline-flex;align-items:center;justify-content:center;min-width:100px;min-height:46px;padding:0 17px;border:1px solid rgba(0,255,170,.48);border-radius:15px;background:linear-gradient(135deg,rgba(0,255,170,.17),rgba(0,180,255,.1));color:#aaffdf;text-decoration:none;font-size:11px;font-weight:950;letter-spacing:1.4px}
+.guide{margin-top:28px;padding:23px 21px}
+.guide-title{display:flex;align-items:center;gap:13px;margin-bottom:22px;font-size:16px;font-weight:900}
+.reactor{position:relative;width:40px;height:40px;flex-shrink:0;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle,rgba(180,0,255,.3),rgba(0,190,255,.08) 55%,transparent 75%);filter:drop-shadow(0 0 10px rgba(170,0,255,.6));animation:energy 2.5s ease-in-out infinite}
+.reactor i{position:absolute;width:34px;height:14px;border:1.5px solid #c45cff;border-radius:50%;animation:orbit 3s linear infinite}.reactor i:nth-child(2){border-color:#00d9ff;transform:rotate(60deg)}.reactor i:nth-child(3){border-color:#ff54db;transform:rotate(-60deg);animation-duration:4s}.reactor b{width:9px;height:9px;border-radius:50%;background:#fff;box-shadow:0 0 15px #00d9ff,0 0 25px #a000ff}
+.guide-list{list-style:none;display:flex;flex-direction:column;gap:15px}.guide-list li{display:flex;align-items:flex-start;gap:13px;color:rgba(255,255,255,.76);font-size:12px;line-height:1.7}
+.step{width:26px;height:26px;flex-shrink:0;display:grid;place-items:center;border:1px solid rgba(190,0,255,.35);border-radius:9px;background:rgba(160,0,255,.15);color:#e0a1ff;font-size:10px;font-weight:900}
+.guide-list strong{color:#fff}.guide-ending{margin-top:23px;padding-top:18px;border-top:1px solid rgba(190,0,255,.2);text-align:center;color:#dca0ff;font-size:12px;font-weight:950;letter-spacing:2px}
+.footer{margin-top:auto;padding:55px 10px 15px;text-align:center;color:rgba(255,255,255,.26);font-size:10px;font-weight:800;letter-spacing:2px}
+@media(max-width:560px){.page{width:92%;padding-top:22px}.hero{padding:30px 8px 48px}.logo-wrap,.logo{width:112px;height:112px}.logo{border-radius:27px}.hero h1{margin-top:31px;font-size:43px}.subtitle{letter-spacing:2px}.game-grid{gap:12px}.game-card{padding:13px;border-radius:21px}.game-top{gap:10px}.game-art{width:48px;height:48px;border-radius:14px;font-size:23px}.game-info h2{font-size:13px}.game-info p{font-size:10px}.game-actions{gap:6px;margin-top:14px}.btn{font-size:9px;min-height:41px;padding:7px 4px;letter-spacing:.3px}.profile-card{padding:16px;gap:9px;border-radius:22px}.profile-info{gap:11px}.profile-icon{width:49px;height:49px;font-size:29px;border-radius:15px}.profile-text h2{font-size:13px}.profile-text p{font-size:10px}.profile-btn{min-width:78px;min-height:42px;padding:0 10px;font-size:10px}.guide{padding:20px 16px}.guide-title{font-size:14px}.guide-list li{font-size:11px;gap:10px}.step{width:24px;height:24px}.guide-ending{font-size:11px;letter-spacing:1.3px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+</style>
 </head>
 <body>
-  <main class="wrap">
-    <header>
-      <div class="brand-mark">
-        <!-- Replace ultra-logo.png with the path to your ULTRA iOS logo if needed. -->
-        <img src="ultra-logo.png" alt="ULTRA iOS logo" onerror="this.style.display='none'; this.parentElement.textContent='U';">
-      </div>
-      <h1><span class="brand-dot"></span>ULTRA iOS</h1>
-      <p class="subtitle">Official application portal</p>
-    </header>
+<div class="bg-glow"><div class="glow one"></div><div class="glow two"></div><div class="glow three"></div></div>
+<div class="grid"></div><div class="scanline"></div><canvas id="particles"></canvas>
+<main class="page">
+<section class="hero">
+  <div class="logo-wrap"><img src="ultra-logo.png" class="logo" alt="ULTRA iOS Logo"></div>
+  <h1>ULTRA iOS</h1>
+  <p class="subtitle">PREMIUM iOS INSTALLATION HUB</p>
+  <div class="status"><span class="status-dot"></span>SYSTEM ONLINE</div>
+</section>
 
-    <section aria-labelledby="apps-heading">
-      <p class="eyebrow" id="apps-heading">APPLICATIONS</p>
-      <div class="app-list">
+<div class="section-heading"><span class="energy-icon"><span class="energy-core">✦</span></span>AVAILABLE GAMES</div>
+<section class="game-grid">
+  <article class="game-card"><div class="game-top"><div class="game-art">B</div><div class="game-info"><h2>BGMI</h2><p>Battlegrounds Mobile India</p></div></div><div class="game-actions"><a class="btn" href="game.html?game=bgmi">INSTALL</a><a class="btn secondary" href="game.html?game=bgmi">DOWNLOAD IPA</a></div></article>
+  <article class="game-card"><div class="game-top"><div class="game-art">P</div><div class="game-info"><h2>PUBG MOBILE</h2><p>Global Version</p></div></div><div class="game-actions"><a class="btn" href="game.html?game=pubg">INSTALL</a><a class="btn secondary" href="game.html?game=pubg">DOWNLOAD IPA</a></div></article>
+  <article class="game-card"><div class="game-top"><div class="game-art">KR</div><div class="game-info"><h2>PUBG MOBILE KR</h2><p>Korean Version</p></div></div><div class="game-actions"><a class="btn" href="game.html?game=pubg-kr">INSTALL</a><a class="btn secondary" href="game.html?game=pubg-kr">DOWNLOAD IPA</a></div></article>
+  <article class="game-card"><div class="game-top"><div class="game-art">TW</div><div class="game-info"><h2>PUBG MOBILE TW</h2><p>Taiwan Version</p></div></div><div class="game-actions"><a class="btn" href="game.html?game=pubg-tw">INSTALL</a><a class="btn secondary" href="game.html?game=pubg-tw">DOWNLOAD IPA</a></div></article>
+  <article class="game-card"><div class="game-top"><div class="game-art">DF</div><div class="game-info"><h2>DELTA FORCE</h2><p>Global Version</p></div></div><div class="game-actions"><a class="btn" href="game.html?game=delta-force">INSTALL</a><a class="btn secondary" href="game.html?game=delta-force">DOWNLOAD IPA</a></div></article>
+  <article class="game-card"><div class="game-top"><div class="game-art">CN</div><div class="game-info"><h2>DELTA FORCE CN</h2><p>China Version</p></div></div><div class="game-actions"><a class="btn" href="game.html?game=delta-force-cn">INSTALL</a><a class="btn secondary" href="game.html?game=delta-force-cn">DOWNLOAD IPA</a></div></article>
+</section>
 
-        <!-- Update each href="#" with your real, authorized installation/download URL. -->
-        <article class="app-card">
-          <div class="app-info">
-            <div class="app-icon">B</div>
-            <div class="app-copy">
-              <h2>BGMI</h2>
-              <div class="meta">v4.7&nbsp; · &nbsp;com.pubg.imobile</div>
-              <p class="description">ULTRA iOS application listing. Check the release details before installing.</p>
-            </div>
-          </div>
-          <div class="actions">
-            <a class="btn btn-primary" href="#" aria-label="Install BGMI">INSTALL</a>
-            <a class="btn" href="#" aria-label="Certificate information for BGMI">CERTIFICATE INFO</a>
-            <a class="btn" href="#" aria-label="Download BGMI IPA">DOWNLOAD IPA</a>
-          </div>
-        </article>
+<div class="section-heading" style="margin-top:35px"><span class="energy-icon"><span class="energy-core">✦</span></span>CONFIGURATION PROFILE</div>
+<section class="profile-card">
+ <div class="profile-info"><div class="profile-icon"></div><div class="profile-text"><h2>ULTRA iOS Installer</h2><p>Install Configuration Profile</p></div></div>
+ <a class="profile-btn" href="ULTRA_iOS_AntiRevoke.mobileconfig">APPLY</a>
+</section>
 
-        <article class="app-card">
-          <div class="app-info">
-            <div class="app-icon">A</div>
-            <div class="app-copy">
-              <h2>BGMI Air</h2>
-              <div class="meta">v4.7&nbsp; · &nbsp;com.krafton.bgmilite</div>
-              <p class="description">Lightweight application listing with version and package information.</p>
-            </div>
-          </div>
-          <div class="actions">
-            <a class="btn btn-primary" href="#" aria-label="Install BGMI Air">INSTALL</a>
-            <a class="btn" href="#" aria-label="Certificate information for BGMI Air">CERTIFICATE INFO</a>
-            <a class="btn" href="#" aria-label="Download BGMI Air IPA">DOWNLOAD IPA</a>
-          </div>
-        </article>
-
-        <article class="app-card">
-          <div class="app-info">
-            <div class="app-icon">P</div>
-            <div class="app-copy">
-              <h2>PUBG GLOBAL</h2>
-              <div class="meta">v4.7&nbsp; · &nbsp;com.tencent.ig</div>
-              <p class="description">Application listing for the global release. Review compatibility and release notes.</p>
-            </div>
-          </div>
-          <div class="actions">
-            <a class="btn btn-primary" href="#" aria-label="Install PUBG Global">INSTALL</a>
-            <a class="btn" href="#" aria-label="Certificate information for PUBG Global">CERTIFICATE INFO</a>
-            <a class="btn" href="#" aria-label="Download PUBG Global IPA">DOWNLOAD IPA</a>
-          </div>
-        </article>
-
-        <article class="app-card">
-          <div class="app-info">
-            <div class="app-icon">F</div>
-            <div class="app-copy">
-              <h2>PUBG MOBILE FLASH</h2>
-              <div class="meta">v4.7&nbsp; · &nbsp;com.tencent.igfit</div>
-              <p class="description">Application listing with version information and download options.</p>
-            </div>
-          </div>
-          <div class="actions">
-            <a class="btn btn-primary" href="#" aria-label="Install PUBG Mobile Flash">INSTALL</a>
-            <a class="btn" href="#" aria-label="Certificate information for PUBG Mobile Flash">CERTIFICATE INFO</a>
-            <a class="btn" href="#" aria-label="Download PUBG Mobile Flash IPA">DOWNLOAD IPA</a>
-          </div>
-        </article>
-
-        <article class="app-card">
-          <div class="app-info">
-            <div class="app-icon">T</div>
-            <div class="app-copy">
-              <h2>PUBG TOOL</h2>
-              <div class="meta">v2.0&nbsp; · &nbsp;com.apple.mobile.MobileHouseArrest</div>
-              <p class="description">Utility listing. Only install software from sources you trust.</p>
-            </div>
-          </div>
-          <div class="actions">
-            <a class="btn btn-primary" href="#" aria-label="Install PUBG Tool">INSTALL</a>
-            <a class="btn" href="#" aria-label="Certificate information for PUBG Tool">CERTIFICATE INFO</a>
-            <a class="btn" href="#" aria-label="Download PUBG Tool IPA">DOWNLOAD IPA</a>
-          </div>
-        </article>
-
-      </div>
-    </section>
-
-    <aside class="notice">
-      <strong>Installation information</strong><br>
-      Open this portal on your iPhone or iPad. Install only profiles and apps from sources you trust.
-      If iOS displays a profile or certificate warning, review the publisher and details before proceeding.
-    </aside>
-
-    <footer>
-      <div>ULTRA iOS · Official Portal</div>
-      <div style="margin-top:7px"><a href="https://ultraios.com">ultraios.com</a></div>
-    </footer>
-  </main>
+<section class="guide">
+ <h2 class="guide-title"><span class="reactor"><i></i><i></i><i></i><b></b></span>ULTRA iOS Installation Guide</h2>
+ <ol class="guide-list">
+  <li><span class="step">01</span><span>Select your preferred game and tap <strong>Install</strong> or <strong>Download IPA</strong>.</span></li>
+  <li><span class="step">02</span><span>For OTA installation, follow the on-screen installation instructions.</span></li>
+  <li><span class="step">03</span><span>For IPA downloads, save the package to your device and install it using a compatible signing or installation method.</span></li>
+  <li><span class="step">04</span><span>Only install packages and profiles from sources you trust.</span></li>
+ </ol>
+ <div class="guide-ending">⸻ ULTRA iOS IS THE FUTURE ⸻</div>
+</section>
+<footer class="footer">© 2026 ULTRA iOS · ALL SYSTEMS OPERATIONAL</footer>
+</main>
+<script>
+const canvas=document.getElementById("particles"),ctx=canvas.getContext("2d");let particles=[],w=0,h=0,raf;
+function resize(){const dpr=Math.min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;canvas.width=w*dpr;canvas.height=h*dpr;canvas.style.width=w+"px";canvas.style.height=h+"px";ctx.setTransform(dpr,0,0,dpr,0,0)}
+function create(){particles=[];const n=Math.min(75,Math.max(30,Math.floor(w/5)));for(let i=0;i<n;i++)particles.push({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.5+.4,s:Math.random()*.3+.08,d:(Math.random()-.5)*.2,a:Math.random()*.55+.15})}
+function draw(){ctx.clearRect(0,0,w,h);for(const p of particles){p.y-=p.s;p.x+=p.d;if(p.y<-10){p.y=h+10;p.x=Math.random()*w}if(p.x<-10)p.x=w+10;if(p.x>w+10)p.x=-10;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle=`rgba(200,150,255,${p.a})`;ctx.shadowBlur=9;ctx.shadowColor="rgba(180,0,255,.8)";ctx.fill()}raf=requestAnimationFrame(draw)}
+resize();create();draw();let timer;addEventListener("resize",()=>{clearTimeout(timer);timer=setTimeout(()=>{cancelAnimationFrame(raf);resize();create();draw()},150)});
+</script>
 </body>
 </html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#07000d">
+<title>ULTRA iOS — Game Installer</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}body{min-height:100vh;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",Arial,sans-serif;background:radial-gradient(ellipse at 50% 5%,rgba(174,0,255,.28),transparent 40%),radial-gradient(ellipse at 100% 75%,rgba(0,190,255,.12),transparent 38%),#07000d;overflow-x:hidden}
+.bg{position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(rgba(174,0,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(174,0,255,.12) 1px,transparent 1px);background-size:45px 45px;mask-image:linear-gradient(transparent,black 15%,black 85%,transparent)}
+.page{position:relative;width:min(92%,700px);margin:auto;min-height:100vh;padding:35px 0;display:flex;flex-direction:column}
+.back{display:inline-flex;width:max-content;padding:11px 16px;border:1px solid rgba(190,0,255,.35);border-radius:13px;background:rgba(160,0,255,.12);color:#e8c5ff;text-decoration:none;font-size:12px;font-weight:800}
+.hero{text-align:center;padding:65px 10px 45px}.logo{width:105px;height:105px;object-fit:cover;border-radius:27px;box-shadow:0 0 35px rgba(190,0,255,.4)}
+h1{margin-top:25px;font-size:clamp(32px,7vw,52px);font-weight:950;letter-spacing:-1px;background:linear-gradient(100deg,#fff,#d45cff,#00d9ff);-webkit-background-clip:text;color:transparent}
+.sub{margin-top:12px;color:rgba(255,255,255,.5);font-size:11px;font-weight:800;letter-spacing:2px}
+.card{padding:25px;border:1px solid rgba(255,255,255,.12);border-radius:25px;background:linear-gradient(120deg,rgba(160,0,255,.18),rgba(255,255,255,.035),rgba(0,190,255,.08));box-shadow:0 20px 55px rgba(0,0,0,.3);backdrop-filter:blur(20px)}
+.card h2{font-size:17px;font-weight:900}.card p{margin-top:8px;color:rgba(255,255,255,.55);font-size:12px;line-height:1.6}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}.btn{display:flex;justify-content:center;align-items:center;min-height:52px;padding:10px;border:1px solid rgba(0,255,170,.45);border-radius:15px;background:linear-gradient(135deg,rgba(0,255,170,.17),rgba(0,180,255,.1));color:#aaffdf;text-decoration:none;text-align:center;font-size:11px;font-weight:950;letter-spacing:.8px}.btn.ipa{border-color:rgba(190,0,255,.5);background:linear-gradient(135deg,rgba(170,0,255,.2),rgba(0,180,255,.08));color:#e8c5ff}
+.note{margin-top:18px;padding:15px;border:1px solid rgba(255,190,0,.2);border-radius:14px;background:rgba(255,190,0,.045);color:rgba(255,235,190,.8);font-size:11px;line-height:1.6}
+.footer{margin-top:auto;padding:45px 8px 10px;text-align:center;color:rgba(255,255,255,.28);font-size:10px;letter-spacing:2px}
+@media(max-width:450px){.hero{padding:50px 5px 35px}.card{padding:19px}.actions{gap:8px}.btn{font-size:10px}}
+</style>
+</head>
+<body><div class="bg"></div><main class="page">
+<a class="back" href="index.html">← BACK TO ULTRA iOS</a>
+<header class="hero"><img class="logo" src="ultra-logo.png" alt="ULTRA iOS Logo"><h1 id="gameTitle">GAME INSTALLER</h1><p class="sub">ULTRA iOS INSTALLATION PORTAL</p></header>
+<section class="card">
+<h2 id="cardTitle">Select Installation Method</h2>
+<p id="gameDescription">Choose direct OTA installation or download the IPA package.</p>
+<div class="actions">
+<a class="btn" id="otaButton" href="#" target="_blank" rel="noopener">DIRECT OTA INSTALL</a>
+<a class="btn ipa" id="ipaButton" href="#" target="_blank" rel="noopener">DOWNLOAD IPA PACKAGE</a>
+</div>
+<div class="note" id="linkNote">Installation links have not been configured yet. Add your official OTA and IPA URLs in the GAME_CONFIG section of game.html.</div>
+</section>
+<footer class="footer">© 2026 ULTRA iOS · ALL SYSTEMS OPERATIONAL</footer>
+</main>
+<script>
+/*
+  ADD YOUR REAL LINKS BELOW.
+  Replace each "PASTE_..." value with the corresponding official URL.
+  Keep the quotes. Do not use a URL unless you control or trust its source.
+*/
+const GAME_CONFIG={
+  "bgmi":{title:"BGMI",description:"Battlegrounds Mobile India — iOS / iPadOS",ota:"PASTE_BGMI_OTA_URL_HERE",ipa:"PASTE_BGMI_IPA_URL_HERE"},
+  "pubg":{title:"PUBG MOBILE",description:"Global Version — iOS / iPadOS",ota:"PASTE_PUBG_GLOBAL_OTA_URL_HERE",ipa:"PASTE_PUBG_GLOBAL_IPA_URL_HERE"},
+  "pubg-kr":{title:"PUBG MOBILE KR",description:"Korean Version — iOS / iPadOS",ota:"PASTE_PUBG_KR_OTA_URL_HERE",ipa:"PASTE_PUBG_KR_IPA_URL_HERE"},
+  "pubg-tw":{title:"PUBG MOBILE TW",description:"Taiwan Version — iOS / iPadOS",ota:"PASTE_PUBG_TW_OTA_URL_HERE",ipa:"PASTE_PUBG_TW_IPA_URL_HERE"},
+  "delta-force":{title:"DELTA FORCE",description:"Global Version — iOS / iPadOS",ota:"PASTE_DELTA_FORCE_OTA_URL_HERE",ipa:"PASTE_DELTA_FORCE_IPA_URL_HERE"},
+  "delta-force-cn":{title:"DELTA FORCE CN",description:"China Version — iOS / iPadOS",ota:"PASTE_DELTA_FORCE_CN_OTA_URL_HERE",ipa:"PASTE_DELTA_FORCE_CN_IPA_URL_HERE"}
+};
+const key=new URLSearchParams(location.search).get("game")||"bgmi";
+const game=GAME_CONFIG[key]||GAME_CONFIG.bgmi;
+document.title="ULTRA iOS — "+game.title;
+document.getElementById("gameTitle").textContent=game.title;
+document.getElementById("cardTitle").textContent=game.title+" INSTALLER";
+document.getElementById("gameDescription").textContent=game.description;
+function setLink(id,url,label){const el=document.getElementById(id);if(url&&!url.startsWith("PASTE_")){el.href=url;el.removeAttribute("aria-disabled")}else{el.href="#";el.addEventListener("click",e=>{e.preventDefault();alert(label+" link has not been configured yet. Add the real URL in GAME_CONFIG inside game.html.")})}}
+setLink("otaButton",game.ota,"OTA installation");setLink("ipaButton",game.ipa,"IPA download");
+if(!game.ota.startsWith("PASTE_")&&!game.ipa.startsWith("PASTE_"))document.getElementById("linkNote").textContent="Choose your preferred installation method. Only install packages from sources you trust.";
+</script></body></html>
