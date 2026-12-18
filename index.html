@@ -52,7 +52,6 @@ h1{margin-top:35px;font-size:clamp(42px,8vw,68px);line-height:1;font-weight:950;
 .game-top{display:flex;align-items:center;gap:13px;position:relative;z-index:1}
 .game-art{width:62px;height:62px;flex-shrink:0;border-radius:17px;border:1px solid rgba(190,0,255,.4);background:linear-gradient(145deg,rgba(170,0,255,.3),rgba(0,170,255,.14));box-shadow:0 0 25px rgba(170,0,255,.2);overflow:hidden}
 .game-art img{width:100%;height:100%;object-fit:cover;display:block}
-.game-art-label{width:100%;height:100%;display:grid;place-items:center;font-size:21px;font-weight:950;color:#fff;text-shadow:0 0 12px #d45cff}
 .game-info{min-width:0}
 .game-info h2{font-size:16px;font-weight:900;line-height:1.25}
 .game-info p{margin-top:6px;color:rgba(255,255,255,.48);font-size:11px;line-height:1.4}
@@ -83,7 +82,6 @@ letter-spacing:.3px;
 transition:.2s
 }
 
-/* DOCUMENT ICON WITH SOFT GLOW — NO ARROW */
 .import-icon{
 width:17px;
 height:17px;
@@ -129,8 +127,40 @@ z-index:1;
 0%,45%{left:-75%}
 100%{left:140%}
 }
-
 .own-cert-btn:active{transform:scale(.96);border-color:#00d9ff}
+
+/* COMING SOON STATUS */
+.coming-soon{
+grid-column:1/-1;
+grid-row:1;
+min-height:43px;
+display:flex;
+align-items:center;
+justify-content:center;
+gap:9px;
+padding:8px 10px;
+border:1px solid rgba(255,190,80,.28);
+border-radius:13px;
+background:linear-gradient(110deg,rgba(255,170,50,.10),rgba(190,100,255,.09));
+color:#ffd99a;
+font-size:10px;
+font-weight:950;
+letter-spacing:2px;
+text-align:center;
+text-transform:uppercase;
+}
+.coming-soon-dot{
+width:7px;
+height:7px;
+flex:0 0 7px;
+border-radius:50%;
+background:#ffbd59;
+box-shadow:0 0 10px rgba(255,189,89,.85);
+animation:comingPulse 1.8s ease-in-out infinite;
+}
+@keyframes comingPulse{
+50%{opacity:.4;transform:scale(.75)}
+}
 
 .guide{margin-top:28px;padding:23px 21px}
 .guide-title{display:flex;align-items:center;gap:13px;margin-bottom:22px;font-size:16px;font-weight:900}
@@ -163,6 +193,7 @@ z-index:1;
 .btn{font-size:9px;min-height:41px;padding:7px 4px;letter-spacing:.3px}
 .own-cert-btn{font-size:8px;min-height:41px;padding:5px 2px;letter-spacing:0;gap:4px}
 .import-icon{width:15px;height:15px;flex-basis:15px}
+.coming-soon{font-size:9px;min-height:41px;letter-spacing:1.5px}
 .guide{padding:20px 16px}
 .guide-title{font-size:14px}
 .guide-list li{font-size:11px;gap:10px}
@@ -203,7 +234,7 @@ AVAILABLE GAMES
 
 <section class="game-grid">
 
-<!-- BGMI -->
+<!-- BGMI INDIA - ACTIVE -->
 <article class="game-card">
 <div class="game-top">
 <div class="game-art"><img src="BGMI_India.png" alt="BGMI"></div>
@@ -225,7 +256,7 @@ AVAILABLE GAMES
 </div>
 </article>
 
-<!-- PUBG MOBILE -->
+<!-- PUBG MOBILE GLOBAL - ACTIVE -->
 <article class="game-card">
 <div class="game-top">
 <div class="game-art"><img src="PUBG_Global.png" alt="PUBG Mobile Global"></div>
@@ -247,7 +278,7 @@ AVAILABLE GAMES
 </div>
 </article>
 
-<!-- PUBG KR -->
+<!-- PUBG KR - COMING SOON -->
 <article class="game-card">
 <div class="game-top">
 <div class="game-art"><img src="PUBG_KR.png" alt="PUBG Mobile KR"></div>
@@ -256,20 +287,11 @@ AVAILABLE GAMES
 </div>
 </div>
 <div class="game-actions">
-<a class="btn secondary" href="game.html?game=pubg-kr">DOWNLOAD IPA</a>
-<a class="own-cert-btn" href="own-certificate.html">
-<svg class="import-icon" viewBox="0 0 24 24" aria-hidden="true">
-<path d="M7 3.75h7l4 4v12.5H7z"/>
-<path d="M14 3.75v4h4"/>
-<path d="M9 12h6M9 15h6"/>
-</svg>
-<span>USE OWN CERTIFICATE</span>
-</a>
-<a class="btn install-btn" href="game.html?game=pubg-kr">INSTALL</a>
+<div class="coming-soon"><span class="coming-soon-dot"></span>COMING SOON</div>
 </div>
 </article>
 
-<!-- PUBG TW -->
+<!-- PUBG TW - COMING SOON -->
 <article class="game-card">
 <div class="game-top">
 <div class="game-art"><img src="PUBG_TW.png" alt="PUBG Mobile TW"></div>
@@ -278,20 +300,11 @@ AVAILABLE GAMES
 </div>
 </div>
 <div class="game-actions">
-<a class="btn secondary" href="game.html?game=pubg-tw">DOWNLOAD IPA</a>
-<a class="own-cert-btn" href="own-certificate.html">
-<svg class="import-icon" viewBox="0 0 24 24" aria-hidden="true">
-<path d="M7 3.75h7l4 4v12.5H7z"/>
-<path d="M14 3.75v4h4"/>
-<path d="M9 12h6M9 15h6"/>
-</svg>
-<span>USE OWN CERTIFICATE</span>
-</a>
-<a class="btn install-btn" href="game.html?game=pubg-tw">INSTALL</a>
+<div class="coming-soon"><span class="coming-soon-dot"></span>COMING SOON</div>
 </div>
 </article>
 
-<!-- PUBG MOBILE VNG -->
+<!-- PUBG VNG - COMING SOON -->
 <article class="game-card">
 <div class="game-top">
 <div class="game-art"><img src="PUBG_VNG.png" alt="PUBG Mobile VNG"></div>
@@ -300,20 +313,11 @@ AVAILABLE GAMES
 </div>
 </div>
 <div class="game-actions">
-<a class="btn secondary" href="game.html?game=pubg-vng">DOWNLOAD IPA</a>
-<a class="own-cert-btn" href="own-certificate.html">
-<svg class="import-icon" viewBox="0 0 24 24" aria-hidden="true">
-<path d="M7 3.75h7l4 4v12.5H7z"/>
-<path d="M14 3.75v4h4"/>
-<path d="M9 12h6M9 15h6"/>
-</svg>
-<span>USE OWN CERTIFICATE</span>
-</a>
-<a class="btn install-btn" href="game.html?game=pubg-vng">INSTALL</a>
+<div class="coming-soon"><span class="coming-soon-dot"></span>COMING SOON</div>
 </div>
 </article>
 
-<!-- DELTA FORCE -->
+<!-- DELTA FORCE GLOBAL - COMING SOON -->
 <article class="game-card">
 <div class="game-top">
 <div class="game-art"><img src="Delta_Force_Global.png" alt="Delta Force Global"></div>
@@ -322,20 +326,11 @@ AVAILABLE GAMES
 </div>
 </div>
 <div class="game-actions">
-<a class="btn secondary" href="game.html?game=delta-force">DOWNLOAD IPA</a>
-<a class="own-cert-btn" href="own-certificate.html">
-<svg class="import-icon" viewBox="0 0 24 24" aria-hidden="true">
-<path d="M7 3.75h7l4 4v12.5H7z"/>
-<path d="M14 3.75v4h4"/>
-<path d="M9 12h6M9 15h6"/>
-</svg>
-<span>USE OWN CERTIFICATE</span>
-</a>
-<a class="btn install-btn" href="game.html?game=delta-force">INSTALL</a>
+<div class="coming-soon"><span class="coming-soon-dot"></span>COMING SOON</div>
 </div>
 </article>
 
-<!-- DELTA FORCE CN -->
+<!-- DELTA FORCE CN - COMING SOON -->
 <article class="game-card">
 <div class="game-top">
 <div class="game-art"><img src="Delta_Force_CN.png" alt="Delta Force CN"></div>
@@ -344,20 +339,11 @@ AVAILABLE GAMES
 </div>
 </div>
 <div class="game-actions">
-<a class="btn secondary" href="game.html?game=delta-force-cn">DOWNLOAD IPA</a>
-<a class="own-cert-btn" href="own-certificate.html">
-<svg class="import-icon" viewBox="0 0 24 24" aria-hidden="true">
-<path d="M7 3.75h7l4 4v12.5H7z"/>
-<path d="M14 3.75v4h4"/>
-<path d="M9 12h6M9 15h6"/>
-</svg>
-<span>USE OWN CERTIFICATE</span>
-</a>
-<a class="btn install-btn" href="game.html?game=delta-force-cn">INSTALL</a>
+<div class="coming-soon"><span class="coming-soon-dot"></span>COMING SOON</div>
 </div>
 </article>
 
-<!-- FREE FIRE INDIA -->
+<!-- FREE FIRE INDIA - COMING SOON -->
 <article class="game-card">
 <div class="game-top">
 <div class="game-art"><img src="Free_Fire_India.png" alt="Free Fire India"></div>
@@ -366,16 +352,7 @@ AVAILABLE GAMES
 </div>
 </div>
 <div class="game-actions">
-<a class="btn secondary" href="game.html?game=free-fire-india">DOWNLOAD IPA</a>
-<a class="own-cert-btn" href="own-certificate.html">
-<svg class="import-icon" viewBox="0 0 24 24" aria-hidden="true">
-<path d="M7 3.75h7l4 4v12.5H7z"/>
-<path d="M14 3.75v4h4"/>
-<path d="M9 12h6M9 15h6"/>
-</svg>
-<span>USE OWN CERTIFICATE</span>
-</a>
-<a class="btn install-btn" href="game.html?game=free-fire-india">INSTALL</a>
+<div class="coming-soon"><span class="coming-soon-dot"></span>COMING SOON</div>
 </div>
 </article>
 
