@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#07000d">
 <title>ULTRA iOS — Installation Portal</title>
-
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html{min-height:100%;background:#07000d}
@@ -43,7 +42,6 @@ h1{margin-top:35px;font-size:clamp(42px,8vw,68px);line-height:1;font-weight:950;
 .energy-icon:before{content:"";position:absolute;inset:-4px;border:1px solid rgba(200,90,255,.65);border-radius:50%;border-top-color:#00d9ff;animation:orbit 3s linear infinite}
 .energy-core{color:#fff;font-size:19px;text-shadow:0 0 8px #d45cff,0 0 18px #a000ff}
 @keyframes energy{50%{transform:scale(1.12)}}
-
 .game-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
 .game-card,.guide{position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.11);border-radius:25px;background:linear-gradient(115deg,rgba(160,0,255,.17),rgba(255,255,255,.035),rgba(0,190,255,.08));box-shadow:0 20px 55px rgba(0,0,0,.27),inset 0 1px 0 rgba(255,255,255,.07);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
 .game-card{padding:19px;min-width:0;transition:transform .2s,border-color .2s}
@@ -56,11 +54,9 @@ h1{margin-top:35px;font-size:clamp(42px,8vw,68px);line-height:1;font-weight:950;
 .game-info h2{font-size:16px;font-weight:900;line-height:1.25}
 .game-info p{margin-top:6px;color:rgba(255,255,255,.48);font-size:11px;line-height:1.4}
 .game-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:18px;position:relative;z-index:2}
-
 .btn{display:flex;align-items:center;justify-content:center;min-height:43px;padding:8px 9px;border:1px solid rgba(0,255,170,.42);border-radius:13px;background:linear-gradient(135deg,rgba(0,255,170,.16),rgba(0,180,255,.09));color:#aaffdf;text-decoration:none;text-align:center;font-size:10px;font-weight:900;letter-spacing:.7px;transition:.2s}
 .btn.secondary{border-color:rgba(190,0,255,.45);background:linear-gradient(135deg,rgba(170,0,255,.2),rgba(0,180,255,.08));color:#e8c5ff}
 .btn:active{transform:scale(.95)}
-
 .own-cert-btn{
 grid-column:2;
 grid-row:1;
@@ -81,7 +77,6 @@ font-weight:900;
 letter-spacing:.3px;
 transition:.2s
 }
-
 .import-icon{
 width:17px;
 height:17px;
@@ -98,8 +93,6 @@ animation:documentGlow 1.8s ease-in-out infinite;
 0%,100%{filter:drop-shadow(0 0 1px rgba(212,92,255,.15));opacity:.8}
 50%{filter:drop-shadow(0 0 6px rgba(0,217,255,.75));opacity:1}
 }
-
-/* GREEN INSTALL BUTTON WITH SHINY ANIMATION */
 .install-btn{
 grid-column:1/-1;
 grid-row:2;
@@ -128,8 +121,6 @@ z-index:1;
 100%{left:140%}
 }
 .own-cert-btn:active{transform:scale(.96);border-color:#00d9ff}
-
-/* COMING SOON STATUS */
 .coming-soon{
 grid-column:1/-1;
 grid-row:1;
@@ -161,7 +152,6 @@ animation:comingPulse 1.8s ease-in-out infinite;
 @keyframes comingPulse{
 50%{opacity:.4;transform:scale(.75)}
 }
-
 .guide{margin-top:28px;padding:23px 21px}
 .guide-title{display:flex;align-items:center;gap:13px;margin-bottom:22px;font-size:16px;font-weight:900}
 .reactor{position:relative;width:40px;height:40px;flex-shrink:0;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle,rgba(180,0,255,.3),rgba(0,190,255,.08) 55%,transparent 75%);filter:drop-shadow(0 0 10px rgba(170,0,255,.6));animation:energy 2.5s ease-in-out infinite}
@@ -175,7 +165,6 @@ animation:comingPulse 1.8s ease-in-out infinite;
 .guide-list strong{color:#fff}
 .guide-ending{margin-top:23px;padding-top:18px;border-top:1px solid rgba(190,0,255,.2);text-align:center;color:#dca0ff;font-size:12px;font-weight:950;letter-spacing:2px}
 .footer{margin-top:auto;padding:55px 10px 15px;text-align:center;color:rgba(255,255,255,.26);font-size:10px;font-weight:800;letter-spacing:2px}
-
 @media(max-width:560px){
 .page{width:92%;padding-top:22px}
 .hero{padding:30px 8px 48px}
@@ -205,7 +194,6 @@ animation:comingPulse 1.8s ease-in-out infinite;
 }
 </style>
 </head>
-
 <body>
 <div class="bg-glow">
 <div class="glow one"></div>
@@ -215,9 +203,7 @@ animation:comingPulse 1.8s ease-in-out infinite;
 <div class="grid"></div>
 <div class="scanline"></div>
 <canvas id="particles"></canvas>
-
 <main class="page">
-
 <section class="hero">
 <div class="logo-wrap">
 <img src="ULTRA-iOS-Logo.png" class="logo" alt="ULTRA iOS Logo">
@@ -226,15 +212,12 @@ animation:comingPulse 1.8s ease-in-out infinite;
 <p class="subtitle">PREMIUM iOS INSTALLATION HUB</p>
 <div class="status"><span class="status-dot"></span>SYSTEM ONLINE</div>
 </section>
-
 <div class="section-heading">
 <span class="energy-icon"><span class="energy-core">✦</span></span>
 AVAILABLE GAMES
 </div>
-
 <section class="game-grid">
-
-<!-- BGMI INDIA - ACTIVE -->
+<!-- BGMI - COMING SOON -->
 <article class="game-card">
 <div class="game-top">
 <div class="game-art"><img src="BGMI_India.png" alt="BGMI"></div>
@@ -243,20 +226,10 @@ AVAILABLE GAMES
 </div>
 </div>
 <div class="game-actions">
-<a class="btn secondary" href="game.html?game=bgmi">DOWNLOAD IPA</a>
-<a class="own-cert-btn" href="own-certificate.html">
-<svg class="import-icon" viewBox="0 0 24 24" aria-hidden="true">
-<path d="M7 3.75h7l4 4v12.5H7z"/>
-<path d="M14 3.75v4h4"/>
-<path d="M9 12h6M9 15h6"/>
-</svg>
-<span>USE OWN CERTIFICATE</span>
-</a>
-<a class="btn install-btn" href="game.html?game=bgmi">INSTALL</a>
+<div class="coming-soon"><span class="coming-soon-dot"></span>COMING SOON</div>
 </div>
 </article>
-
-<!-- PUBG MOBILE GLOBAL - ACTIVE -->
+<!-- PUBG MOBILE GLOBAL - COMING SOON -->
 <article class="game-card">
 <div class="game-top">
 <div class="game-art"><img src="PUBG_Global.png" alt="PUBG Mobile Global"></div>
@@ -265,19 +238,9 @@ AVAILABLE GAMES
 </div>
 </div>
 <div class="game-actions">
-<a class="btn secondary" href="game.html?game=pubg">DOWNLOAD IPA</a>
-<a class="own-cert-btn" href="own-certificate.html">
-<svg class="import-icon" viewBox="0 0 24 24" aria-hidden="true">
-<path d="M7 3.75h7l4 4v12.5H7z"/>
-<path d="M14 3.75v4h4"/>
-<path d="M9 12h6M9 15h6"/>
-</svg>
-<span>USE OWN CERTIFICATE</span>
-</a>
-<a class="btn install-btn" href="game.html?game=pubg">INSTALL</a>
+<div class="coming-soon"><span class="coming-soon-dot"></span>COMING SOON</div>
 </div>
 </article>
-
 <!-- PUBG KR - COMING SOON -->
 <article class="game-card">
 <div class="game-top">
@@ -290,7 +253,6 @@ AVAILABLE GAMES
 <div class="coming-soon"><span class="coming-soon-dot"></span>COMING SOON</div>
 </div>
 </article>
-
 <!-- PUBG TW - COMING SOON -->
 <article class="game-card">
 <div class="game-top">
@@ -303,7 +265,6 @@ AVAILABLE GAMES
 <div class="coming-soon"><span class="coming-soon-dot"></span>COMING SOON</div>
 </div>
 </article>
-
 <!-- PUBG VNG - COMING SOON -->
 <article class="game-card">
 <div class="game-top">
@@ -316,7 +277,6 @@ AVAILABLE GAMES
 <div class="coming-soon"><span class="coming-soon-dot"></span>COMING SOON</div>
 </div>
 </article>
-
 <!-- DELTA FORCE GLOBAL - COMING SOON -->
 <article class="game-card">
 <div class="game-top">
@@ -329,7 +289,6 @@ AVAILABLE GAMES
 <div class="coming-soon"><span class="coming-soon-dot"></span>COMING SOON</div>
 </div>
 </article>
-
 <!-- DELTA FORCE CN - COMING SOON -->
 <article class="game-card">
 <div class="game-top">
@@ -342,7 +301,6 @@ AVAILABLE GAMES
 <div class="coming-soon"><span class="coming-soon-dot"></span>COMING SOON</div>
 </div>
 </article>
-
 <!-- FREE FIRE INDIA - COMING SOON -->
 <article class="game-card">
 <div class="game-top">
@@ -355,9 +313,7 @@ AVAILABLE GAMES
 <div class="coming-soon"><span class="coming-soon-dot"></span>COMING SOON</div>
 </div>
 </article>
-
 </section>
-
 <section class="guide">
 <h2 class="guide-title">
 <span class="reactor"><i></i><i></i><i></i><b></b></span>
@@ -370,18 +326,14 @@ ULTRA iOS Installation Guide
 </ol>
 <div class="guide-ending">⸻ ULTRA iOS IS THE FUTURE ⸻</div>
 </section>
-
 <footer class="footer">
 © 2026 ULTRA iOS · ALL SYSTEMS OPERATIONAL
 </footer>
-
 </main>
-
 <script>
 const canvas=document.getElementById("particles");
 const ctx=canvas.getContext("2d");
 let particles=[],w=0,h=0,raf;
-
 function resize(){
 const dpr=Math.min(devicePixelRatio||1,2);
 w=innerWidth;h=innerHeight;
@@ -390,7 +342,6 @@ canvas.style.width=w+"px";
 canvas.style.height=h+"px";
 ctx.setTransform(dpr,0,0,dpr,0,0);
 }
-
 function create(){
 particles=[];
 const n=Math.min(75,Math.max(30,Math.floor(w/5)));
@@ -404,7 +355,6 @@ a:Math.random()*.55+.15
 });
 }
 }
-
 function draw(){
 ctx.clearRect(0,0,w,h);
 for(const p of particles){
@@ -421,9 +371,7 @@ ctx.fill();
 }
 raf=requestAnimationFrame(draw);
 }
-
 resize();create();draw();
-
 let timer;
 addEventListener("resize",()=>{
 clearTimeout(timer);
