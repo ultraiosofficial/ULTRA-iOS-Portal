@@ -1,59 +1,500 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#07000d">
-<title>ULTRA iOS — Game Installer</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#08020f">
+
+<title>ULTRA iOS — Work In Progress</title>
+
 <style>
-*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}body{min-height:100vh;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",Arial,sans-serif;background:radial-gradient(ellipse at 50% 5%,rgba(174,0,255,.28),transparent 40%),radial-gradient(ellipse at 100% 75%,rgba(0,190,255,.12),transparent 38%),#07000d;overflow-x:hidden}
-.bg{position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(rgba(174,0,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(174,0,255,.12) 1px,transparent 1px);background-size:45px 45px;mask-image:linear-gradient(transparent,black 15%,black 85%,transparent)}
-.page{position:relative;width:min(92%,700px);margin:auto;min-height:100vh;padding:35px 0;display:flex;flex-direction:column}
-.back{display:inline-flex;width:max-content;padding:11px 16px;border:1px solid rgba(190,0,255,.35);border-radius:13px;background:rgba(160,0,255,.12);color:#e8c5ff;text-decoration:none;font-size:12px;font-weight:800}
-.hero{text-align:center;padding:65px 10px 45px}.logo{width:105px;height:105px;object-fit:cover;border-radius:27px;box-shadow:0 0 35px rgba(190,0,255,.4)}
-h1{margin-top:25px;font-size:clamp(32px,7vw,52px);font-weight:950;letter-spacing:-1px;background:linear-gradient(100deg,#fff,#d45cff,#00d9ff);-webkit-background-clip:text;color:transparent}
-.sub{margin-top:12px;color:rgba(255,255,255,.5);font-size:11px;font-weight:800;letter-spacing:2px}
-.card{padding:25px;border:1px solid rgba(255,255,255,.12);border-radius:25px;background:linear-gradient(120deg,rgba(160,0,255,.18),rgba(255,255,255,.035),rgba(0,190,255,.08));box-shadow:0 20px 55px rgba(0,0,0,.3);backdrop-filter:blur(20px)}
-.card h2{font-size:17px;font-weight:900}.card p{margin-top:8px;color:rgba(255,255,255,.55);font-size:12px;line-height:1.6}
-.actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}.btn{display:flex;justify-content:center;align-items:center;min-height:52px;padding:10px;border:1px solid rgba(0,255,170,.45);border-radius:15px;background:linear-gradient(135deg,rgba(0,255,170,.17),rgba(0,180,255,.1));color:#aaffdf;text-decoration:none;text-align:center;font-size:11px;font-weight:950;letter-spacing:.8px}.btn.ipa{border-color:rgba(190,0,255,.5);background:linear-gradient(135deg,rgba(170,0,255,.2),rgba(0,180,255,.08));color:#e8c5ff}
-.note{margin-top:18px;padding:15px;border:1px solid rgba(255,190,0,.2);border-radius:14px;background:rgba(255,190,0,.045);color:rgba(255,235,190,.8);font-size:11px;line-height:1.6}
-.footer{margin-top:auto;padding:45px 8px 10px;text-align:center;color:rgba(255,255,255,.28);font-size:10px;letter-spacing:2px}
-@media(max-width:450px){.hero{padding:50px 5px 35px}.card{padding:19px}.actions{gap:8px}.btn{font-size:10px}}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+:root {
+  --purple: #bd43ff;
+  --light: #e6b8ff;
+  --cyan: #64eaff;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  color: white;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", Arial, sans-serif;
+  background:
+    radial-gradient(ellipse at 50% 38%, rgba(137,0,220,.24), transparent 43%),
+    radial-gradient(ellipse at 85% 90%, rgba(0,130,255,.10), transparent 40%),
+    #08020f;
+}
+
+.background {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(180,50,255,.075) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(180,50,255,.075) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: linear-gradient(transparent, black 15%, black 85%, transparent);
+}
+
+.glow {
+  position: fixed;
+  width: 350px;
+  height: 350px;
+  top: 24%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(157,0,255,.13);
+  filter: blur(100px);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.page {
+  position: relative;
+  width: min(92%, 720px);
+  min-height: 100vh;
+  margin: auto;
+  padding: 28px 0 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.back {
+  width: max-content;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 17px;
+  border: 1px solid rgba(190,60,255,.45);
+  border-radius: 13px;
+  background: rgba(150,0,255,.10);
+  color: #e9c7ff;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 850;
+  letter-spacing: .4px;
+  transition: .25s;
+}
+
+.back:active {
+  transform: scale(.96);
+  background: rgba(170,0,255,.25);
+}
+
+.hero {
+  text-align: center;
+  padding: 34px 10px 5px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.logo {
+  width: 43px;
+  height: 43px;
+  object-fit: contain;
+  border-radius: 12px;
+  filter: drop-shadow(0 0 13px rgba(190,60,255,.55));
+}
+
+.brand-name {
+  font-size: 23px;
+  font-weight: 950;
+  letter-spacing: 1.2px;
+}
+
+.brand-name span {
+  color: #ce70ff;
+}
+
+.tagline {
+  margin-top: 10px;
+  font-size: 10px;
+  letter-spacing: 3px;
+  font-weight: 800;
+  color: rgba(255,255,255,.42);
+}
+
+/* REACTOR */
+
+.reactor-area {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 36px 0 24px;
+}
+
+.reactor {
+  position: relative;
+  width: min(68vw, 290px);
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(137,0,255,.13), transparent 67%);
+  filter: drop-shadow(0 0 30px rgba(160,0,255,.15));
+}
+
+.ring {
+  position: absolute;
+  inset: 4%;
+  border: 2px solid transparent;
+  border-top-color: #d26aff;
+  border-bottom-color: rgba(110,20,255,.5);
+  border-radius: 50%;
+  animation: rotate 5s linear infinite;
+}
+
+.ring.two {
+  inset: 12%;
+  border-top-color: #68eaff;
+  border-bottom-color: rgba(190,50,255,.65);
+  animation: rotateReverse 7s linear infinite;
+}
+
+.ring.three {
+  inset: 20%;
+  border: 1px dashed rgba(210,110,255,.8);
+  animation: rotate 12s linear infinite;
+}
+
+.ring.four {
+  inset: 28%;
+  border: 3px solid transparent;
+  border-left-color: #bd43ff;
+  border-right-color: #65dfff;
+  animation: rotateReverse 3.5s linear infinite;
+}
+
+.ring.five {
+  inset: 36%;
+  border: 1px solid rgba(220,140,255,.65);
+  animation: rotate 9s linear infinite;
+}
+
+.orbit {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  animation: rotate 8s linear infinite;
+}
+
+.orbit::before {
+  content: "";
+  position: absolute;
+  top: 5%;
+  left: 48%;
+  width: 9px;
+  height: 9px;
+  background: #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 10px #d46aff, 0 0 22px #bd43ff;
+}
+
+.core {
+  position: relative;
+  width: 34%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background:
+    radial-gradient(circle at 35% 30%, #f3caff, #b637ff 30%, #4c087e 65%, #13001e 100%);
+  box-shadow:
+    0 0 18px #a42cff,
+    0 0 45px rgba(179,55,255,.75),
+    inset 0 0 20px rgba(255,255,255,.45);
+  animation: pulse 2.2s ease-in-out infinite;
+}
+
+.core::after {
+  content: "";
+  position: absolute;
+  inset: 19%;
+  border: 1px solid rgba(255,255,255,.65);
+  border-radius: 50%;
+  animation: pulse 1.5s ease-in-out infinite reverse;
+}
+
+.core-icon {
+  font-size: 30px;
+  color: white;
+  text-shadow: 0 0 15px white;
+}
+
+@keyframes rotate {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes rotateReverse {
+  to { transform: rotate(-360deg); }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(.94); opacity: .85; }
+  50% { transform: scale(1.08); opacity: 1; }
+}
+
+/* STATUS */
+
+.status {
+  text-align: center;
+  padding: 5px 12px 28px;
+}
+
+.status-label {
+  color: #d68aff;
+  font-size: 11px;
+  font-weight: 950;
+  letter-spacing: 3px;
+}
+
+.game-name {
+  margin-top: 12px;
+  font-size: clamp(24px, 6vw, 37px);
+  font-weight: 950;
+  letter-spacing: -.7px;
+}
+
+.description {
+  margin-top: 10px;
+  color: rgba(255,255,255,.48);
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.progress-card {
+  padding: 23px;
+  border: 1px solid rgba(190,70,255,.25);
+  border-radius: 22px;
+  background: linear-gradient(120deg,
+    rgba(120,0,190,.15),
+    rgba(255,255,255,.025),
+    rgba(0,130,255,.07));
+  backdrop-filter: blur(20px);
+  box-shadow: 0 20px 55px rgba(0,0,0,.3);
+}
+
+.progress-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.progress-heading strong {
+  font-size: 12px;
+  letter-spacing: 1.3px;
+}
+
+.live {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #a7ffdb;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.live-dot {
+  width: 7px;
+  height: 7px;
+  background: #55ffb4;
+  border-radius: 50%;
+  box-shadow: 0 0 10px #55ffb4;
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  50% { opacity: .3; }
+}
+
+.progress-track {
+  height: 7px;
+  margin-top: 20px;
+  border-radius: 20px;
+  overflow: hidden;
+  background: rgba(255,255,255,.08);
+}
+
+.progress-fill {
+  height: 100%;
+  width: 35%;
+  border-radius: 20px;
+  background: linear-gradient(90deg, #8d20ff, #d66aff, #67eaff);
+  box-shadow: 0 0 15px #c34cff;
+  animation: loading 3s ease-in-out infinite alternate;
+}
+
+@keyframes loading {
+  from { width: 25%; }
+  to { width: 88%; }
+}
+
+.system-text {
+  margin-top: 17px;
+  color: rgba(255,255,255,.58);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-align: center;
+  animation: textGlow 2s ease-in-out infinite;
+}
+
+@keyframes textGlow {
+  50% { color: #e4b0ff; }
+}
+
+.info {
+  margin-top: 17px;
+  padding: 15px;
+  border: 1px solid rgba(255,255,255,.07);
+  border-radius: 14px;
+  background: rgba(0,0,0,.17);
+  text-align: center;
+  color: rgba(255,255,255,.45);
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.footer {
+  margin-top: auto;
+  padding: 42px 10px 15px;
+  text-align: center;
+}
+
+.footer-title {
+  color: rgba(255,255,255,.8);
+  font-size: 11px;
+  font-weight: 850;
+  letter-spacing: 1.4px;
+}
+
+.copyright {
+  margin-top: 9px;
+  color: rgba(255,255,255,.34);
+  font-size: 10px;
+  letter-spacing: .7px;
+}
+
+@media(max-width:450px) {
+  .page { padding-top: 20px; }
+  .hero { padding-top: 30px; }
+  .reactor-area { padding: 30px 0 20px; }
+  .progress-card { padding: 18px; }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
 </style>
 </head>
-<body><div class="bg"></div><main class="page">
+
+<body>
+
+<div class="background"></div>
+<div class="glow"></div>
+
+<main class="page">
+
 <a class="back" href="index.html">← BACK TO ULTRA iOS</a>
-<header class="hero"><img class="logo" src="ultra-logo.png" alt="ULTRA iOS Logo"><h1 id="gameTitle">GAME INSTALLER</h1><p class="sub">ULTRA iOS INSTALLATION PORTAL</p></header>
-<section class="card">
-<h2 id="cardTitle">Select Installation Method</h2>
-<p id="gameDescription">Choose direct OTA installation or download the IPA package.</p>
-<div class="actions">
-<a class="btn" id="otaButton" href="#" target="_blank" rel="noopener">DIRECT OTA INSTALL</a>
-<a class="btn ipa" id="ipaButton" href="#" target="_blank" rel="noopener">DOWNLOAD IPA PACKAGE</a>
-</div>
-<div class="note" id="linkNote">Installation links have not been configured yet. Add your official OTA and IPA URLs in the GAME_CONFIG section of game.html.</div>
+
+<header class="hero">
+  <div class="brand">
+    <img class="logo" src="ULTRA-iOS-Logo.png" alt="ULTRA iOS Logo">
+    <div class="brand-name">ULTRA <span>iOS</span></div>
+  </div>
+  <p class="tagline">OFFICIAL INSTALLATION PORTAL</p>
+</header>
+
+<section class="reactor-area">
+  <div class="reactor">
+    <div class="ring"></div>
+    <div class="ring two"></div>
+    <div class="ring three"></div>
+    <div class="ring four"></div>
+    <div class="ring five"></div>
+    <div class="orbit"></div>
+    <div class="core">
+      <span class="core-icon">✦</span>
+    </div>
+  </div>
 </section>
-<footer class="footer">© 2026 ULTRA iOS · ALL SYSTEMS OPERATIONAL</footer>
+
+<section class="status">
+  <p class="status-label">SYSTEM DEVELOPMENT</p>
+  <h1 class="game-name" id="gameTitle">WORK IN PROGRESS</h1>
+  <p class="description">SOMETHING NEW IS BEING BUILT</p>
+</section>
+
+<section class="progress-card">
+
+  <div class="progress-heading">
+    <strong>ULTRA SYSTEM STATUS</strong>
+    <span class="live">
+      <span class="live-dot"></span>
+      IN PROGRESS
+    </span>
+  </div>
+
+  <div class="progress-track">
+    <div class="progress-fill"></div>
+  </div>
+
+  <p class="system-text">ULTRA iOS SYSTEM INITIALIZING...</p>
+
+  <div class="info">
+    We are working on something new.<br>
+    This section is currently under development.<br>
+    Stay tuned for future updates.
+  </div>
+
+</section>
+
+<footer class="footer">
+  <p class="footer-title">ULTRA iOS — OFFICIAL</p>
+  <p class="copyright">
+    © 2026 ULTRA iOS. All Rights Reserved.
+  </p>
+</footer>
+
 </main>
+
 <script>
-/*
-  ADD YOUR REAL LINKS BELOW.
-  Replace each "PASTE_..." value with the corresponding official URL.
-  Keep the quotes. Do not use a URL unless you control or trust its source.
-*/
-const GAME_CONFIG={
-  "bgmi":{title:"BGMI",description:"Battlegrounds Mobile India — iOS / iPadOS",ota:"PASTE_BGMI_OTA_URL_HERE",ipa:"PASTE_BGMI_IPA_URL_HERE"},
-  "pubg":{title:"PUBG MOBILE",description:"Global Version — iOS / iPadOS",ota:"PASTE_PUBG_GLOBAL_OTA_URL_HERE",ipa:"PASTE_PUBG_GLOBAL_IPA_URL_HERE"},
-  "pubg-kr":{title:"PUBG MOBILE KR",description:"Korean Version — iOS / iPadOS",ota:"PASTE_PUBG_KR_OTA_URL_HERE",ipa:"PASTE_PUBG_KR_IPA_URL_HERE"},
-  "pubg-tw":{title:"PUBG MOBILE TW",description:"Taiwan Version — iOS / iPadOS",ota:"PASTE_PUBG_TW_OTA_URL_HERE",ipa:"PASTE_PUBG_TW_IPA_URL_HERE"},
-  "delta-force":{title:"DELTA FORCE",description:"Global Version — iOS / iPadOS",ota:"PASTE_DELTA_FORCE_OTA_URL_HERE",ipa:"PASTE_DELTA_FORCE_IPA_URL_HERE"},
-  "delta-force-cn":{title:"DELTA FORCE CN",description:"China Version — iOS / iPadOS",ota:"PASTE_DELTA_FORCE_CN_OTA_URL_HERE",ipa:"PASTE_DELTA_FORCE_CN_IPA_URL_HERE"}
+const games = {
+  "bgmi": "BGMI",
+  "pubg": "PUBG MOBILE",
+  "pubg-kr": "PUBG MOBILE KR",
+  "pubg-tw": "PUBG MOBILE TW",
+  "delta-force": "DELTA FORCE",
+  "delta-force-cn": "DELTA FORCE CN"
 };
-const key=new URLSearchParams(location.search).get("game")||"bgmi";
-const game=GAME_CONFIG[key]||GAME_CONFIG.bgmi;
-document.title="ULTRA iOS — "+game.title;
-document.getElementById("gameTitle").textContent=game.title;
-document.getElementById("cardTitle").textContent=game.title+" INSTALLER";
-document.getElementById("gameDescription").textContent=game.description;
-function setLink(id,url,label){const el=document.getElementById(id);if(url&&!url.startsWith("PASTE_")){el.href=url;el.removeAttribute("aria-disabled")}else{el.href="#";el.addEventListener("click",e=>{e.preventDefault();alert(label+" link has not been configured yet. Add the real URL in GAME_CONFIG inside game.html.")})}}
-setLink("otaButton",game.ota,"OTA installation");setLink("ipaButton",game.ipa,"IPA download");
-if(!game.ota.startsWith("PASTE_")&&!game.ipa.startsWith("PASTE_"))document.getElementById("linkNote").textContent="Choose your preferred installation method. Only install packages from sources you trust.";
-</script></body></html>
+
+const key = new URLSearchParams(location.search).get("game") || "bgmi";
+const gameName = games[key] || "ULTRA iOS";
+
+document.getElementById("gameTitle").textContent = gameName;
+document.title = "ULTRA iOS — Work In Progress";
+</script>
+
+</body>
+</html>
